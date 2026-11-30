@@ -5,6 +5,7 @@ from time import monotonic
 from models import fit_one, fold_ids, np, pd, probabilities, sha
 from select_agent import write_json
 from objective import Objective
+from pair_review import PREFIX as PAIR_REVIEW_PREFIX
 
 
 def partition(y, groups):
@@ -53,7 +54,8 @@ def nominate(predictions, incumbent, actual, folds, objective=None, floor=0., al
         objective=Objective({"metric":"accuracy"},np.arange(2))
     if not all(m in predictions for m in incumbent):
         return list(incumbent), [], "incumbent_incomplete"
-    options = [(name,) for name in predictions] + list(combinations(predictions, 2))
+    blendable = [name for name in predictions if not name.startswith(PAIR_REVIEW_PREFIX)]
+    options = [(name,) for name in predictions] + list(combinations(blendable, 2))
     if allowed:
         options=[o for o in options if frozenset(o) in allowed or set(o)==set(incumbent)]
     thresholds = [None, .25, .35, .45, .50, .55, .65, .75] if objective.metric=="f1" else [None]

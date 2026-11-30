@@ -360,10 +360,8 @@ if __name__ == "__main__":
             file = data_file(root, a.input) if a.data else a.input
             template = data_file(root, a.template) if a.data and a.template else a.template
             if "members" in bundle and "names" in bundle and "classes" in bundle:
-                if template:
-                    parser.error("Grouped checkpoints export prediction and per-class probabilities without a template")
                 from models import predict_file
-                predict_file(a.model,file,a.output,bundle=bundle)
+                predict_file(a.model, file, a.output, bundle=bundle, template=template)
             elif "weights" in bundle:
                 from advanced.engine import probabilities, export
                 spec = read_json(a.task) if a.task else bundle.get("spec")

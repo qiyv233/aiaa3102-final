@@ -106,10 +106,15 @@ def main():
                  key_env="TEST_PLANNER_TOKEN",release_date="2026-09-01",price_date="2026-10-21",
                  price_source="simulated",input_rmb_per_million=10,output_rmb_per_million=10,
                  official_context_limit=1000000,max_output=50)
-        reply={"id":"sim","usage":{"prompt_tokens":100,"completion_tokens":20},
-               "choices":[{"message":{"content":json.dumps({"action":"a","reason":"fixture"})}}]}
-        with patch.object(planning,"urlopen",return_value=io.BytesIO(json.dumps(reply).encode())):
-            assert planning.ask(cfg,{},["a"],scratch/"log1","task-x")[0]=="a"
+        summary = {"trials": [{"action": "baseline", "score": 0.60}]}
+        options = {"a": "Try an alternative representation.", "stop": "Confirm the current model."}
+        decision = {"action": "a", "reason": "The baseline scored 0.60. A different representation may help."}
+        reply = {"id": "sim", "usage": {"prompt_tokens": 100, "completion_tokens": 20},
+                 "choices": [{"message": {"content": json.dumps(decision)}}]}
+        with patch.object(planning, "urlopen", return_value=io.BytesIO(json.dumps(reply).encode())) as request:
+            assert planning.ask(cfg, summary, options, scratch/"log1", "task-x") == (decision["action"], decision["reason"])
+        messages = json.loads(request.call_args.args[0].data)["messages"]
+        assert json.loads(messages[1]["content"]) == {"observations": summary, "actions": options}
         with patch.object(planning,"urlopen",side_effect=TimeoutError):
             try:
                 planning.ask(cfg,{},["a"],scratch/"log2","task-x")

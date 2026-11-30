@@ -32,6 +32,14 @@ def pair_texts(frame):
     return a, b
 
 
+def similar_wording(frame):
+    def is_similar(pair):
+        a, b = (set(str(text).casefold().split()) for text in pair)
+        return len(a & b) / max(1, len(a | b)) >= 0.65
+
+    return np.fromiter((is_similar(pair) for pair in frame.itertuples(index=False, name=None)), dtype=bool)
+
+
 def pair_groups(frame):
     """Assign pairs to the same component whenever either text reappears."""
     parents = {}

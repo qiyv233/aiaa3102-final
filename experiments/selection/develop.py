@@ -11,8 +11,11 @@ import sys
 import time
 
 from models import (POOLS, family, features, fit_one, fold_ids, groups, infer, joblib,
-                    np, pd, probabilities, save_bundle, sha)
-from task_data import data_root, load_labeled, task_files
+                    np, pd, predict_file, probabilities, save_bundle, sha)
+from composed_candidates import RANGES as PAIR_CHANGE_RANGES, propose_pair_changes
+from pair_review import nominate_review, slice_moves
+from paired_text import similar_wording
+from task_data import data_file, data_root, load_labeled, task_files
 from select_agent import log, read, write_json
 from selection_policy import overlap_report, partition, select_candidate
 from objective import Objective, METRICS
@@ -36,10 +39,7 @@ def summarize(p, y, classes, slices, objective):
 
 def diagnostics(kind, fit, held):
     if kind=="pair":
-        def similar(pair):
-            a,b=(set(str(s).casefold().split()) for s in pair)
-            return len(a & b)/max(1,len(a | b))>=.65
-        near=np.fromiter((similar(pair) for pair in held.itertuples(index=False,name=None)),dtype=bool)
+        near = similar_wording(held)
         return {"similar_wording":near,"different_wording":~near}
     if kind in {"table","categorical"}:
         rare=np.zeros(len(held),dtype=bool)
@@ -190,6 +190,8 @@ def run(args, root, out):
     classes=np.unique(y)
     objective=Objective(spec,classes)
     kind=family(spec,y)
+    composing = args.compose and kind == "pair"
+    reviewing = args.review_complements and kind == "pair"
     grp=groups(x,kind,spec.get("group_field"))
     folds=fold_ids(y,grp,311)
     roles=partition(y,grp)
@@ -223,7 +225,8 @@ def run(args, root, out):
         raise ValueError("Repeated ranking currently supports accuracy")
     short_multiclass=(kind=="text" and 2<len(classes)<=150 and 800<=len(x)<=20000 and
                       x.iloc[fit].astype(str).apply(lambda s:s.str.len()).sum(axis=1).median()<=250)
-    upgrade=args.strengthen and objective.metric=="accuracy" and (kind in {"pair","categorical"} or short_multiclass)
+    upgrade=(args.strengthen and not composing and objective.metric=="accuracy"
+             and (kind in {"pair","categorical"} or short_multiclass))
     if upgrade:
         if kind=="pair":
             from graph_rank import paths
@@ -300,16 +303,24 @@ def run(args, root, out):
         else:
             raise ValueError("This controlled comparison requires ordered text pairs or an all-categorical table")
         names=[anchor,*scheduled]
+    if composing:
+        names = [anchor]
+        incumbent = [anchor]
     search = roles >= 0
     profile=dict(family=kind,train_rows=int(search.sum()),features=x.shape[1],groups=len(np.unique(grp[search])),
                  class_counts=[int((y[search]==c).sum()) for c in classes],classes=len(classes))
     record(event="start",version=version.hexdigest(),task_hash=task_id,profile=profile,train_rows=len(x),
            provider=args.provider,metric=spec["metric"],available=names,train_labels_sha256=label_digest)
+    if args.compose and not composing:
+        record(event="composition_unavailable", reason="single_change_generation_requires_text_pairs", family=kind)
+    if args.review_complements and not reviewing:
+        record(event="complement_review_unavailable", reason="wording_review_requires_text_pairs", family=kind)
     slices=diagnostics(kind,x.iloc[fit],x.iloc[screen])
     actions={name:DETAIL.get(name,name) for name in names}
     choices=list(incumbent)
     summaries=[]
     predictions={}
+    feedback_by_candidate = {}
     api_enabled=args.provider!="local"
     checkpoint=out/"model.joblib"
     if args.prior:
@@ -331,8 +342,11 @@ def run(args, root, out):
             actions.pop(trial["action"],None)
     baseline_name=incumbent[0] if incumbent else anchor
     actions.pop(baseline_name,None)
-    trial_count=1+min(len(scheduled) if scheduled else args.max_actions,len(actions))
-    floor=.005 if args.method_study or upgrade or repeat_seed is not None else 0.
+    if composing:
+        trial_count = 1 + min(args.max_actions, len(PAIR_CHANGE_RANGES))
+    else:
+        trial_count=1+min(len(scheduled) if scheduled else args.max_actions,len(actions))
+    floor=.005 if args.method_study or composing or reviewing or upgrade or repeat_seed is not None else 0.
     initial_threshold=objective.threshold
     if args.method_study:
         (out/"trial-models").mkdir()
@@ -341,15 +355,33 @@ def run(args, root, out):
                confirmation_fold=-1,min_winning_folds=3,confirmation_ties="retain incumbent",
                initial_reference=list(incumbent) if incumbent else [anchor],max_new_planning_actions=trial_count-1,
                repeat_seed=repeat_seed,decision_check="locked_pair_repeated_group_cv" if repeat_seed else "confirmation",
-               minimum_gain=floor,scheduled=scheduled,allowed_options=sorted(sorted(m) for m in allowed) if allowed else None))
+               minimum_gain=floor,scheduled=scheduled,allowed_options=sorted(sorted(m) for m in allowed) if allowed else None,
+               compose_pair_changes=composing, compose_control=args.compose_control,
+               review_wording_complements=reviewing))
+    attempted_changes = set()
+    frozen_pool = None
     for turn in range(trial_count):
+        proposals = {}
+        if composing and turn > 0:
+            if not summaries:
+                break
+            if args.compose_control and frozen_pool is None:
+                initial = propose_pair_changes(summaries[0], set(), fixed_order=True)
+                frozen_pool = {proposal["configuration"]["operation"]: (name, proposal)
+                               for name, proposal in initial.items()}
+                record(event="composition_pool_frozen", options=initial)
+            proposals = propose_pair_changes(summaries[-1], attempted_changes, frozen=frozen_pool,
+                                             fixed_order=args.compose_control == "fixed")
+            actions = {name: proposal["description"] for name, proposal in proposals.items()}
+            if proposals:
+                record(event="candidate_proposals", based_on=summaries[-1]["action"], options=proposals)
         if turn==0:
             name=baseline_name
             record(event="decision",origin="baseline",action=name)
         elif scheduled:
             name=scheduled[turn-1]
             record(event="decision",origin="preregistered",action=name)
-        elif args.provider=="local" and len(summaries)>=3 and max(t["score"] for t in summaries[-2:])<=max(t["score"] for t in summaries[:-2])+.005:
+        elif not composing and args.provider=="local" and len(summaries)>=3 and max(t["score"] for t in summaries[-2:])<=max(t["score"] for t in summaries[:-2])+.005:
             record(event="planning_stop",reason="two_pilots_without_material_gain",metric=objective.metric)
             break
         elif summaries and ((objective.metric=="accuracy" and summaries[0]["score"]==1.) or not actions):
@@ -365,7 +397,7 @@ def run(args, root, out):
                 offered={**actions,"stop":"Stop search and confirm the best available candidate."}
                 record(event="planner_observation",observation=obs,options=offered)
                 try:
-                    action, reason=ask(read(args.planner),obs,list(offered),events,task_id)
+                    action, reason=ask(read(args.planner),obs,offered,events,task_id)
                     decision=dict(action=action,evidence=reason,expectation=offered[action])
                 except Exception as exc:
                     api_enabled=False
@@ -378,8 +410,20 @@ def run(args, root, out):
                     record(event="planning_stop",reason="planner_stop")
                     break
             else:
-                name,evidence,expected=local_decision(kind,actions,summaries[-1])
+                if composing:
+                    name = next(iter(proposals))
+                    stats = proposals[name]["evidence"]
+                    evidence = f"{stats['trial']} got {stats['correct']}/{stats['rows']} correct in {stats['group']}."
+                    if args.compose_control == "fixed":
+                        evidence = "Use the predeclared candidate order."
+                    expected = proposals[name]["hypothesis"]
+                else:
+                    name,evidence,expected=local_decision(kind,actions,summaries[-1])
                 record(event="decision",origin="local",action=name,evidence=evidence,expectation=expected)
+        if name in proposals:
+            proposal = proposals[name]
+            attempted_changes.add(proposal["configuration"]["operation"])
+            record(event="candidate_config", action=name, **proposal)
         actions.pop(name,None)
         start=time.monotonic()
         try:
@@ -402,6 +446,10 @@ def run(args, root, out):
             base=classes[next(iter(predictions.values())).argmax(1)]==y[screen]
             ok=classes[p.argmax(1)]==y[screen]
             diag.update(comparison_action=next(iter(predictions)),corrected=int((ok & ~base).sum()),lost=int((~ok & base).sum()))
+            if reviewing and baseline_name in predictions:
+                moves = slice_moves(base, ok, slices)
+                feedback_by_candidate[name] = moves
+                record(event="complement_feedback", action=name, slices=moves)
         record(event="pilot_result",**diag)
         if name not in choices:
             choices.append(name)
@@ -413,9 +461,17 @@ def run(args, root, out):
         record(event="planning_stop",reason="registered_candidates_exhausted" if scheduled else "action_budget_exhausted")
     if args.method_study and set(names)!=set(predictions):
         raise RuntimeError("Controlled comparison incomplete; inspect pilot failures before interpreting scores")
-    if not choices:
+    if not choices or (composing and not predictions):
         raise RuntimeError("All candidate fits failed")
     reference=list(incumbent) or [choices[0]]
+    if reviewing:
+        review = nominate_review(feedback_by_candidate)
+        if review is None:
+            reason = "no_positive_slice_net" if baseline_name in predictions else "baseline_pilot_unavailable"
+            record(event="complement_review_skipped", reason=reason)
+        else:
+            choices.append(review["candidate"])
+            record(event="complement_review", **review)
     winner=select_candidate(x,y,classes,roles,grp,kind,choices,reference,out,record,objective,floor,allowed,repeat_seed)
     if args.prior and winner==incumbent and objective.threshold==initial_threshold:
         record(event="retained_checkpoint",model_sha256=parent_hash)
@@ -466,6 +522,39 @@ def deliver_timeout(args, out):
     write_json(out/"timeout.json",dict(limit_seconds=args.seconds,checkpoint_stage=saved["stage"],selected=locked))
 
 
+def submission_template(root, test, spec):
+    if spec.get("submission_template"):
+        return data_file(root, spec["submission_template"])
+    names = {"sample_submission.csv", "submission_template.csv", "sample.csv"}
+    candidates = {}
+    for folder in (test.parent, root):
+        for path in folder.iterdir():
+            if path.name.casefold() in names and path.is_file():
+                key = path.resolve() if isinstance(path, Path) else path.at
+                candidates[key] = path
+    if len(candidates) > 1:
+        raise ValueError("Multiple CSV submission templates found. Declare submission_template in the manifest.")
+    return next(iter(candidates.values()), None)
+
+
+def export_submission(task, source, out):
+    from validate_model import load_locked_run
+
+    result, bundle = load_locked_run(task, out)
+    spec = read(task)
+    checkpoint = out / "model.joblib"
+    destination = out / "submission.csv"
+    with data_root(source.resolve()) as root:
+        test, _ = task_files(root, spec)["test"]
+        template = submission_template(root, test, spec)
+        log(out / "events.jsonl", event="submission_started", model_sha256=result["model_sha256"])
+        rows = predict_file(checkpoint, test, destination, bundle=bundle, template=template)
+    result.update(submission_file=destination.name, submission_rows=rows, submission_sha256=sha(destination))
+    write_json(out / "result.json", result)
+    log(out / "events.jsonl", event="submission_completed", rows=rows, sha256=result["submission_sha256"])
+    print(f"Wrote {rows} predictions to {destination}")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("data","out"): parser.add_argument("--"+name,type=Path,required=True)
@@ -477,8 +566,16 @@ def main():
     parser.add_argument("--prior",type=Path,help="Continue from an existing run's training feedback and saved model")
     parser.add_argument("--provider",choices=["local","configured"],default="local")
     parser.add_argument("--planner",type=Path,help="Existing course planner configuration for --provider configured")
-    parser.add_argument("--train-only",action="store_true",help="Stop at the saved model, before validation scoring")
-    parser.add_argument("--strengthen",action="store_true",help="Try structure-supported upgrades from a cold local accuracy baseline")
+    delivery = parser.add_mutually_exclusive_group()
+    delivery.add_argument("--train-only", action="store_true", help="Stop at the saved model, before validation scoring")
+    delivery.add_argument("--submit", action="store_true", help="Train, then write a submission using unlabeled test inputs")
+    parser.add_argument("--strengthen",action="store_true",help="Try structure-supported upgrades from a cold accuracy baseline")
+    parser.add_argument("--compose", action="store_true",
+                        help="Generate one-change experiment configurations from paired-text feedback")
+    parser.add_argument("--compose-control", choices=["fixed", "feedback"],
+                        help="Freeze composed configurations after baseline for a local planner comparison")
+    parser.add_argument("--review-complements", action="store_true",
+                        help="Check one wording-specific challenger using paired training feedback")
     parser.add_argument("--objective",choices=sorted(METRICS),help="Assessment objective explicitly supplied with the task")
     parser.add_argument("--method-study",nargs="?",const="original",choices=["original","representations","quality","attainable","focus","aligned"],
                         help="Run a local, preregistered method comparison from a cold start")
@@ -490,8 +587,14 @@ def main():
     args=parser.parse_args()
     if (args.provider=="configured") != bool(args.planner):
         parser.error("--provider configured requires --planner; local planning needs neither")
-    if args.strengthen and (args.prior or args.method_study or args.provider!="local"):
-        parser.error("--strengthen uses the local planner from a cold start")
+    if args.strengthen and (args.prior or args.method_study):
+        parser.error("--strengthen requires a cold start and a separate run from --method-study")
+    if args.compose and (args.prior or args.method_study):
+        parser.error("--compose starts from the baseline and cannot be combined with --prior or --method-study")
+    if args.compose_control and (not args.compose or args.provider != "local"):
+        parser.error("--compose-control requires --compose and --provider local")
+    if args.review_complements and (args.prior or args.method_study):
+        parser.error("--review-complements requires a cold adaptive run")
     if args.task and args.objective and read(args.task).get("metric")!=args.objective:
         parser.error("Explicit objective disagrees with task manifest")
     if args.method_study and (args.prior or args.provider!="local"):
@@ -518,13 +621,18 @@ def main():
         if read(args.task).get("allow_pickle_features") is False:
             parser.exit(2,"Object array recognised. For trusted course data, pass --trust-object-features.\n")
         worker_args.extend(["--task",str(args.task)])
+    spec = read(args.task)
+    if args.submit and not spec.get("test"):
+        parser.error("--submit requires an identifiable test input")
     try:
         subprocess.run([sys.executable,"-B",str(Path(__file__).resolve()),*worker_args,"--worker"],
                        timeout=args.seconds,check=True)
     except subprocess.TimeoutExpired:
         if not (out/"result.json").is_file():
             deliver_timeout(args,out)
-    if not args.train_only and read(args.task).get("validation"):
+    if args.submit:
+        export_submission(args.task, args.data, out)
+    elif not args.train_only and spec.get("validation"):
         from validate_model import evaluate
         evaluate(args.task,args.data,out)
 

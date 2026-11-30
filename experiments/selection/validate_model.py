@@ -8,9 +8,7 @@ from select_agent import read, write_json
 from task_data import data_root, load_labeled, task_files
 
 
-def evaluate(task, source, out, split="validation"):
-    if split not in {"validation", "test"}:
-        raise ValueError("Choose a validation or final test split")
+def load_locked_run(task, out):
     result=read(out/"result.json")
     nomination=result["challenger_lock_sha256"]
     if (sha(out/"model.joblib")!=result["model_sha256"] or sha(task)!=result["contract_sha256"]
@@ -20,6 +18,13 @@ def evaluate(task, source, out, split="validation"):
     bundle=joblib.load(out/"model.joblib")
     if bundle["names"]!=result["selected"]:
         raise ValueError("Checkpoint names differ from the delivered result")
+    return result, bundle
+
+
+def evaluate(task, source, out, split="validation"):
+    if split not in {"validation", "test"}:
+        raise ValueError("Choose a validation or final test split")
+    result, bundle = load_locked_run(task, out)
     spec=read(task)
     with data_root(source.resolve()) as root:
         paths=task_files(root,spec)[split]

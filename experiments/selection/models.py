@@ -17,11 +17,14 @@ from PIL import Image
 from sklearn.model_selection import StratifiedGroupKFold
 from advanced.learners import candidate
 from challengers import FACTORIES
+from composed_candidates import PREFIX as PAIR_CONFIG_PREFIX, fit_pair_change
 from features import build
-from paired_text import pair_estimator, pair_groups
+from paired_text import pair_estimator, pair_groups, similar_wording
+from pair_review import PREFIX as PAIR_REVIEW_PREFIX, decode_review_action
 from method_candidates import EditNeighbors, OrdinalCatBoost
 import representation_candidates as representations
 from objective import Objective, deployed_indices
+from submission import format_template_predictions, write_submission
 from task_data import image_inputs, load_features, load_labeled
 
 POOLS = {
@@ -104,9 +107,38 @@ def fold_ids(y, group, seed):
     return folds
 
 
+class WordingReviewModel:
+    """Use the candidate inside the nominated slice and the baseline elsewhere."""
+
+    def __init__(self, baseline, candidate, classes, group):
+        self.baseline = baseline
+        self.candidate = candidate
+        self.classes_ = classes
+        self.group = group
+
+    def predict_proba(self, x):
+        outputs = probabilities(self.baseline, x, self.classes_).copy()
+        near = similar_wording(x)
+        mask = near if self.group == "similar_wording" else ~near
+        if mask.any():
+            outputs[mask] = probabilities(self.candidate, x.iloc[mask], self.classes_)
+        return outputs
+
+
 def fit_one(name, kind, x, y, classes):
     if set(y) != set(classes):
         raise ValueError("Training subset missing a class")
+    if name.startswith(PAIR_CONFIG_PREFIX):
+        if kind != "pair":
+            raise ValueError("Paired-text configuration requires an ordered text pair")
+        return fit_pair_change(name, x, y, 113)
+    if name.startswith(PAIR_REVIEW_PREFIX):
+        if kind != "pair":
+            raise ValueError("Wording subgroup review requires an ordered text pair")
+        group, source = decode_review_action(name)
+        base = fit_one("pair_hybrid", kind, x, y, classes)
+        alternative = fit_one(source, kind, x, y, classes)
+        return WordingReviewModel(base, alternative, classes, group)
     if name=="profile_response_pool" and kind=="categorical":
         from response_structure import ResponseModel
         return ResponseModel("pool_blend","pool_blend").fit(x,y)
@@ -187,21 +219,31 @@ def infer(bundle, x):
 
 
 def save_bundle(path, spec, classes, models, stage, threshold=None):
-    keep = {k:spec[k] for k in ("metric","positive_class","modality","features","numeric","pairwise","target","allow_pickle_features","native_format","tsv_columns","json_types","group_field") if k in spec}
+    keys = ("metric", "positive_class", "modality", "features", "numeric", "pairwise", "target",
+            "allow_pickle_features", "native_format", "tsv_columns", "json_types", "group_field",
+            "id", "output", "prediction_column", "probability_columns")
+    keep = {key: spec[key] for key in keys if key in spec}
     bundle = dict(spec=keep, classes=classes, names=list(models), members=list(models.values()), stage=stage, decision_threshold=threshold)
     temp = path.with_suffix(".pending")
     joblib.dump(bundle, temp, compress=2)
     os.replace(temp, path)
 
 
-def predict_file(path, input_file, output, *, bundle=None):
+def predict_file(path, input_file, output, *, bundle=None, template=None):
     if output.exists():
         raise FileExistsError(output)
     if bundle is None:
         bundle = joblib.load(path)
     spec = bundle["spec"]
-    x = features(load_features(input_file, spec), spec, input_file.parent)
+    raw = load_features(input_file, spec)
+    x = features(raw, spec, input_file.parent)
     prob = infer(bundle, x)
-    frame = pd.DataFrame(prob, columns=["p_" + str(c) for c in bundle["classes"]])
-    frame.insert(0, "prediction", bundle["classes"][deployed_indices(bundle, prob)])
-    frame.to_csv(output, index=False)
+    classes = bundle["classes"]
+    labels = classes[deployed_indices(bundle, prob)]
+    if template is None:
+        frame = pd.DataFrame(prob, columns=["p_" + str(c) for c in classes])
+        frame.insert(0, "prediction", labels)
+    else:
+        frame = format_template_predictions(raw, spec, classes, prob, labels, template)
+    write_submission(frame, output)
+    return len(frame)
