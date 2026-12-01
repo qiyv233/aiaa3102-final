@@ -2,13 +2,15 @@
 
 AIAA 3102 期末项目。我们用同一个分类 Agent 处理表格、文本和图像任务，并按题目给定的指标自动选择模型。
 
+11.30 版的正式交付包含当前源码、两道课程题的锁定模型、正式测试结果、预测和运行日志。[最终交付 ZIP](deliverables/AIAA3102-final-submission.zip) · [正式报告](report.pdf)
+
 - [课程项目要求原文](课程项目要求.md)包含任务、评分比例、预算、提交材料和时间安排。
 - [推荐方案与验证简报（Word）](AIAA3102推荐方案与验证简报.docx)总结了现有结果、研究方法和三个可并行开展的方向。
 - [完整组员分享包](https://github.com/qiyv233/aiaa3102-final/releases/tag/v1.0.0)包含已训练模型、离线权重和原始归档。下载 Release 中的 `aiaa3102-final-full.zip`，解压后进入“组员分享”目录，即可按下文重放模型或从原始数据复现全部实验。
 
 仓库直接提供代码、整理后的示例、实验日志和预测。下文的首次表格训练可在克隆后直接运行。涉及历史模型、图像权重或原始归档的命令请在完整分享包中运行。文件校验清单对应完整包内的文件。
 
-先读同目录的《AIAA3102推荐方案与验证简报.docx》。本包是组会与开发材料。42 次本轮验证都有预测、逐候选日志和最终模型；另外保留了上一版 18 次对照的评分依据。三条研究方向和验收方式见简报第 3 页，成员可以自由认领。
+课程实测与当前入口见下方“整合版与课程任务”。早期组会材料见《AIAA3102推荐方案与验证简报.docx》。本包是组会与开发材料。42 次本轮验证都有预测、逐候选日志和最终模型；另外保留了上一版 18 次对照的评分依据。三条研究方向和验收方式见简报第 3 页，成员可以自由认领。
 
 ## 第一次运行
 
@@ -24,6 +26,75 @@ Get-FileHash runs/bank01/predictions.csv,runs/bank01/replay.csv
 ```
 
 两个哈希应相同。重新训练时换一个新的输出目录。文本可换为 `验证/movies/task-113.json`，图像可换为 `验证/cifar/task-113.json`。已有结果在对应任务的 `113-reviewed-rule` 中。运行 `Agent/start.py table` 也可以练习读入、训练与模型重放。使用推荐策略时显式传 `--pool reviewed --strategy rule`，三次候选尝试为默认上限。
+
+## 整合版与课程任务
+
+从仓库根目录运行。需要 64 位 Python 3.11，以及课程单独发放的 `final_project_tasks.zip`。训练阶段由 Agent 从 README 和训练文件识别目标、输入和指标，在训练分组上比较候选，确认后用全量训练数据拟合。两题的文件读取记录、选模理由、模型和逐行预测都保存在所指定的目录。
+
+~~~powershell
+py -3.11 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r Agent/requirements.txt
+$archive = Read-Host '课程 ZIP 的完整路径'
+foreach ($task in 'headline','coupon') {
+    & $py run_course.py train $task --data $archive --runs runs/final
+    if ($LASTEXITCODE -ne 0) { throw "训练中止 $task" }
+    & $py run_course.py validate $task --data $archive --runs runs/final
+    if ($LASTEXITCODE -ne 0) { throw "验证中止 $task" }
+}
+~~~
+
+标题按共享标题组成的连通组划分。纯词/字符 TF-IDF、带写作风格的混合模型及其概率平均，都可以用相同训练分组比较。优惠券按完整相同输入分组；出现重复属性组合时，Agent 可尝试结合属性、场景和券种的模型。模型替换要求四折总体准确率提升至少 0.5 个百分点、至少三折获胜，并在训练内另留的确认集再提升至少 0.5 个百分点。
+
+只需预测时，可输入 CSV 或指向 ZIP 中的输入成员。两个课程模型都支持从同一个入口重放，输出标签和各类概率。下面用验证特征示例。
+
+~~~powershell
+& $py Agent/agent.py predict --model runs/final/coupon/model.joblib --data $archive --input final_project_tasks/in_vehicle_coupon_recommendation/C_val.npy --output runs/coupon-replay.csv
+~~~
+
+正式评测时，已锁定的模型可以通过 `Agent/agent.py validate --split test --data ... --out ...` 对指定测试划分评分。日常训练与验证使用上面的两个命令。旧版 `run --task ... --validation-only` 和旧格式集成模型仍可用于重放分支对照。旧版 `run` 省略 `--validation-only` 会读取任务清单中的测试输入。
+
+对其他分类任务，可先运行 `Agent/agent.py inspect --data 数据目录 --out 新目录` 查看字段和指标依据，再用单独的新目录启动训练。也可直接运行 `Agent/agent.py develop --data 数据目录 --out 新目录 --provider local --strengthen --train-only`。多份 README 共存时用 `--readme` 指定其中一份。训练结果记录在 `result.json`，候选和反馈记录在 `events.jsonl`。可信课程对象数组通过包装命令显式启用。上述命令使用本地规划器。
+
+未知题有无标签测试集时，可以在同一次运行中完成选模和提交文件生成。
+
+~~~powershell
+& $py Agent/agent.py develop --data "题包.zip" --out runs/unseen --provider local --strengthen --submit
+~~~
+
+`--submit` 锁定模型后读取测试输入，输出 `submission.csv`。程序在题包根目录或测试文件所在目录查找 `sample_submission.csv`、`submission_template.csv` 或 `sample.csv`，也支持任务清单指定的 `submission_template`。模板中的 ID 须与测试输入一一对应，输出沿用模板的列名和行序。单列预测可采用模板指定的标签列名，概率列可用类别名或 `p_类别名`。已保存的分组模型也可以通过 `predict --template 路径` 重放。
+
+[整合取舍、验证成绩和复核命令](integration-review.md)
+
+## 训练侧折外错例诊断
+
+对已有分组选模运行，使用 `ranking.npz` 的折外预测找出基线和候选共同出错的位置。
+
+~~~powershell
+& $py studies/oof_diagnostics.py --run runs/final/headline --data $archive --out runs/headline-diagnostics
+~~~
+
+工具核对任务清单、训练数据和折外预测的记录。若原运行使用外部清单，请用 `--task` 传入原文件。分组表 `slices.csv` 列出样本数、错误率和共同错例数，`summary.json` 还记录各候选纠正和新增了多少错例。标题对按措辞相似度、预测概率、问号、数字和长度差异分组。逐条明细写入 `baseline-errors.csv` 和 `common-errors.csv`，可用于本地复核。
+
+### 根据成对文本反馈生成候选
+
+`--compose` 从混合成对文本基线开始，根据上一轮训练反馈生成单项改动。可尝试调整风格特征权重、逻辑回归正则强度，或提高弱表现组的训练样本权重。每次改动从原基线出发，日志记录参数、目标分组、表现依据和预期。四折比较及训练确认继续使用 0.5 个百分点的晋级门槛。
+
+~~~powershell
+& $py Agent/agent.py develop --data $archive --task tasks/headlines_ctr_clean.json --out runs/compose-headline --provider local --compose --max-actions 3 --train-only
+~~~
+
+在成对文本运行中加入 `--review-complements`，可以复核一个在训练反馈折某组修正数大于新增错例数的候选。该候选只在目标措辞组接管预测，其他样本沿用基线。复核名额独立于生成候选的轮数上限，使用原分组四折和训练确认规则。日志记录纠正数、新增错例数、被选中的组和最终决定。
+
+要比较候选顺序，分别用 `--compose-control fixed` 和 `--compose-control feedback` 运行上面的本地命令，将两组的 `--max-actions` 都设为 `2`，并指定各自的输出目录。两组都用相同的基线反馈锁定三个候选的参数。固定顺序依次考虑风格权重、正则强度、分组加权，反馈顺序根据每轮结果比较错误率最高的组与错例最多的组，决定是否优先考虑分组加权。
+
+报告给出两道课程题的指定测试集准确率，模型、预测和两阶段读取记录随最终交付保存。[正式报告](report.pdf) · [AI 工具使用声明](AI_USAGE.md)
+
+分类输入也可以是一列相对图片路径的 CSV。图片路径以 CSV 所在目录为基准；目录及 ZIP 支持相同的训练、验证和预测命令。可运行以下检查，从本地随 scikit-learn 提供的手写数字数据开始，比较两种封装和交叉重放的逐行输出。
+
+~~~powershell
+& $py checks/verify_image_archive.py --out runs/digits-archive-check
+~~~
 
 ## 图像环境
 
@@ -65,7 +136,7 @@ $env:AIAA_RESNET18_WEIGHTS = (Resolve-Path weights/resnet18-f37072fd.pth).Path
 
 ## 正式运行和可选规划器
 
-支持 accuracy、macro_f1、log_loss 和 roc_auc。先核对课程任务公布的指标、划分、正类及提交模板。演示的 180 秒是本轮训练对照预算，导出预测也占墙钟时间。日志中的验证分数用于选模，外层分数只由评分器计算。运行中基线也未完成时，没有检查点可用。
+正式的 `develop` 入口支持 accuracy、balanced_accuracy、二分类 F1、macro_f1、micro_f1 和 weighted_f1。二分类 F1 需要题目声明正类。训练使用分组反馈和确认划分，锁定之后才交给独立评分器。计算预算按墙钟时间设置，导出预测另需耗时。需要旧入口的实验指标时见相应脚本。
 
 使用 DeepSeek 前，由组员确认模型快照、课程计价口径及实际平台。按 `Agent/planner.example.json` 的字段准备本机配置，环境变量保存密钥。相同评价题跨进程使用同一 budget_task_id 和持久账本 AIAA_BUDGET_DB。由真实调用记录核对输入和输出 token 及每题 20 元上限。当前代码使用配置的一对费率，若课程要求分时计价，须先记录并实现相应的时间口径。包内本轮 42 次运行均离线，LLM 调用与费用均为零。
 
