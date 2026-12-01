@@ -2,6 +2,8 @@
 
 AIAA 3102 期末项目。我们用同一个分类 Agent 处理表格、文本和图像任务，并按题目给定的指标自动选择模型。
 
+[最终版项目简报](docs/final-project-brief.md)汇总两道课程题的成绩、完整运行流程、公开数据实测及交付核验。[下载最终版整合包](https://github.com/qiyv233/aiaa3102-final/raw/refs/heads/final-delivery/deliverables/AIAA3102-Final-Integrated.zip)
+
 11.30 版的正式交付包含冻结源码、两道课程题的锁定模型、正式测试结果、预测和运行日志。[最终交付 ZIP](deliverables/AIAA3102-final-submission.zip) · [正式报告](report.pdf)
 
 - [课程项目要求原文](课程项目要求.md)包含任务、评分比例、预算、提交材料和时间安排。
