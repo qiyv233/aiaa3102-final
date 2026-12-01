@@ -2,7 +2,7 @@
 
 AIAA 3102 期末项目。我们用同一个分类 Agent 处理表格、文本和图像任务，并按题目给定的指标自动选择模型。
 
-11.30 版的正式交付包含当前源码、两道课程题的锁定模型、正式测试结果、预测和运行日志。[最终交付 ZIP](deliverables/AIAA3102-final-submission.zip) · [正式报告](report.pdf)
+11.30 版的正式交付包含冻结源码、两道课程题的锁定模型、正式测试结果、预测和运行日志。[最终交付 ZIP](deliverables/AIAA3102-final-submission.zip) · [正式报告](report.pdf)
 
 - [课程项目要求原文](课程项目要求.md)包含任务、评分比例、预算、提交材料和时间安排。
 - [推荐方案与验证简报（Word）](AIAA3102推荐方案与验证简报.docx)总结了现有结果、研究方法和三个可并行开展的方向。
@@ -138,7 +138,7 @@ $env:AIAA_RESNET18_WEIGHTS = (Resolve-Path weights/resnet18-f37072fd.pth).Path
 
 正式的 `develop` 入口支持 accuracy、balanced_accuracy、二分类 F1、macro_f1、micro_f1 和 weighted_f1。二分类 F1 需要题目声明正类。训练使用分组反馈和确认划分，锁定之后才交给独立评分器。计算预算按墙钟时间设置，导出预测另需耗时。需要旧入口的实验指标时见相应脚本。
 
-使用 DeepSeek 前，由组员确认模型快照、课程计价口径及实际平台。按 `Agent/planner.example.json` 的字段准备本机配置，环境变量保存密钥。相同评价题跨进程使用同一 budget_task_id 和持久账本 AIAA_BUDGET_DB。由真实调用记录核对输入和输出 token 及每题 20 元上限。当前代码使用配置的一对费率，若课程要求分时计价，须先记录并实现相应的时间口径。包内本轮 42 次运行均离线，LLM 调用与费用均为零。
+使用 DeepSeek 前，由组员确认模型快照、课程计价口径及实际平台。按 `Agent/planner.example.json` 配置，环境变量保存密钥。开发实验可在运行方的配置中明确设置 `budget_phase=development`，逐笔记录实际用量。正式运行使用默认值 `evaluation`，相同评价题跨进程共用同一 budget_task_id 和持久账本 AIAA_BUDGET_DB，按课程规定的标准费率执行每题 20 元上限。旧记录保留为 legacy，计入正式额度直到凭证核实其归属；切换阶段不会重置正式额度。未收到用量回执的请求继续占用预留。包内原有 42 次运行均离线。
 
 ## 数据及代码来源
 

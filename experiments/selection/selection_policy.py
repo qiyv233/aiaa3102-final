@@ -35,7 +35,8 @@ def overlap_report(groups, roles, kind, field):
         checks[name] = dict(fit_rows=int(fit.sum()), evaluated_rows=int(held.sum()),
                             fit_groups=len(fit_keys), evaluated_groups=len(held_keys),
                             shared_groups=len(shared))
-    strategy = "normalized_field" if field else {"pair":"connected_pairs", "image":"pixel_hash"}.get(kind, "complete_feature_row")
+    strategy = "normalized_field" if field else {"pair":"connected_pairs", "image":"pixel_hash",
+                                                  "text":"normalized_text_row"}.get(kind, "complete_feature_row")
     return dict(strategy=strategy, field=field, groups=len(set(groups)), rows=len(groups), checks=checks)
 
 

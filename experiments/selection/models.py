@@ -90,6 +90,10 @@ def groups(x, kind, group_field=None):
             with Image.open(path) as img:
                 return hashlib.sha256(str((img.size,img.mode)).encode() + img.tobytes()).hexdigest()
         return pd.factorize(pd.Index([pixel_key(p) for p in x.iloc[:, 0]]), sort=True)[0]
+    if kind == "text":
+        normalized = x.apply(lambda col: col.astype("string").str.normalize("NFKC").str.casefold()
+                             .str.split().str.join(" "))
+        return pd.MultiIndex.from_frame(normalized).factorize(sort=True)[0]
     if kind != "pair":
         return pd.MultiIndex.from_frame(x).factorize(sort=True)[0]
     return pair_groups(x)

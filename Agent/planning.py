@@ -32,13 +32,15 @@ def ask(cfg, summary, choices, ledger, task):
     url = cfg["endpoint"]
     if urlparse(url).scheme != "https":
         raise ValueError("Use an HTTPS chat/completions endpoint.")
-    key = os.environ[cfg["key_env"]]
     pin, pout = (Decimal(str(cfg[k])) for k in ("input_rmb_per_million", "output_rmb_per_million"))
+    if model.lower() in {"deepseek-flash", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp",
+                          "deepseek-v4.1-flash-1017"} and (pin, pout) != (2, 8):
+        raise ValueError("Use the 2026-10-21 Flash standard rates of RMB 2/8 per million input/output tokens")
+    key = os.environ[cfg["key_env"]]
     context, output = int(cfg["official_context_limit"]), int(cfg.get("max_output", 512))
     if not (pin.is_finite() and pout.is_finite() and pin > 0 and pout > 0 and context >= output > 0):
         raise ValueError("Invalid full-price rates or token caps.")
-    # The full official context bound also covers provider-specific prompt overhead.
-    reserve = (context * pin + output * pout) / 1000000
+    # Hosted prompt estimates do not bound billing; keep the documented hard limit.
     messages = [
         {"role": "system", "content": (
             "Choose one available action ID to optimize the stated validation metric. "
@@ -54,9 +56,12 @@ def ask(cfg, summary, choices, ledger, task):
     payload = {"model": model, "max_tokens": output, "messages": messages}
     request = Request(url, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + key})
+    reserve = (context * pin + output * pout) / 1000000
     call = budget.reserve(task, reserve, cfg)
     record(ledger, {"task": task, "call": call, "event": "reserved", "amount": str(reserve), "model": model,
-                    "price_source": cfg["price_source"], "input_rate": str(pin), "output_rate": str(pout)})
+                    "price_source": cfg["price_source"], "input_rate": str(pin), "output_rate": str(pout),
+                    "phase": cfg.get("budget_phase", "evaluation"), "input_token_bound": context,
+                    "max_output_sent": output})
     with urlopen(request, timeout=45) as response:
         result = json.load(response)
     usage = result["usage"]

@@ -587,6 +587,8 @@ def main():
     args=parser.parse_args()
     if (args.provider=="configured") != bool(args.planner):
         parser.error("--provider configured requires --planner; local planning needs neither")
+    if args.submit and args.planner and read(args.planner).get("budget_phase","evaluation")!="evaluation":
+        parser.error("Submission runs require the evaluation budget phase")
     if args.strengthen and (args.prior or args.method_study):
         parser.error("--strengthen requires a cold start and a separate run from --method-study")
     if args.compose and (args.prior or args.method_study):

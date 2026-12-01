@@ -18,27 +18,46 @@ def connect():
     path = Path(os.environ.get("AIAA_BUDGET_DB", default))
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=30)
-    db.execute("""CREATE TABLE IF NOT EXISTS calls
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS calls
         (id INTEGER PRIMARY KEY, task TEXT NOT NULL, amount TEXT NOT NULL,
          state TEXT NOT NULL, model TEXT NOT NULL, source TEXT NOT NULL,
          input_rate TEXT NOT NULL, output_rate TEXT NOT NULL,
-         prompt_tokens INTEGER, completion_tokens INTEGER, request_id TEXT)""")
+         prompt_tokens INTEGER, completion_tokens INTEGER, request_id TEXT,
+         phase TEXT NOT NULL DEFAULT 'legacy')""")
+        if "phase" not in {row[1] for row in db.execute("PRAGMA table_info(calls)")}:
+            db.execute("ALTER TABLE calls ADD COLUMN phase TEXT NOT NULL DEFAULT 'legacy'")
+        db.execute("""CREATE TABLE IF NOT EXISTS legacy_development_receipts
+                   (call_id INTEGER PRIMARY KEY, request_id TEXT NOT NULL, evidence TEXT NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS legacy_standard_charges
+                   (call_id INTEGER PRIMARY KEY, request_id TEXT NOT NULL, amount TEXT NOT NULL, evidence TEXT NOT NULL)""")
     return db
 
 
 def reserve(task, amount, cfg):
+    phase = cfg.get("budget_phase", "evaluation")
+    if phase not in {"evaluation", "development"} or not amount.is_finite() or amount < 0:
+        raise ValueError("Invalid budget phase or reservation")
     db = connect()
     try:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            total = sum(Decimal(row[0]) for row in
-                        db.execute("SELECT amount FROM calls WHERE task=?", (task,)))
-            if total + amount > 20:
-                raise ValueError("Task budget would exceed RMB 20")
+            if phase == "evaluation":
+                total = sum(Decimal(row[0]) for row in db.execute("""
+                    SELECT COALESCE(s.amount,c.amount) FROM calls c
+                    LEFT JOIN legacy_standard_charges s ON s.call_id=c.id AND s.request_id=c.request_id
+                        AND c.phase='legacy' AND c.state='settled' WHERE task=? AND
+                    (phase='evaluation' OR (phase='legacy' AND NOT EXISTS (
+                        SELECT 1 FROM legacy_development_receipts d
+                        WHERE d.call_id=c.id AND d.request_id=c.request_id AND c.state='settled'
+                    )))""", (task,)))
+                if total + amount > 20:
+                    raise ValueError("Task budget would exceed RMB 20")
             row = db.execute("""INSERT INTO calls
-                (task,amount,state,model,source,input_rate,output_rate) VALUES (?,?,?,?,?,?,?)""",
+                (task,amount,state,model,source,input_rate,output_rate,phase) VALUES (?,?,?,?,?,?,?,?)""",
                 (task,str(amount),"reserved",cfg["model"],cfg["price_source"],
-                 str(cfg["input_rmb_per_million"]),str(cfg["output_rmb_per_million"])))
+                 str(cfg["input_rmb_per_million"]),str(cfg["output_rmb_per_million"]),phase))
             return row.lastrowid
     finally:
         db.close()
@@ -68,8 +87,20 @@ if __name__ == "__main__":
     db = connect()
     try:
         db.row_factory = sqlite3.Row
-        rows = [dict(r) for r in db.execute("SELECT * FROM calls WHERE task=? ORDER BY id", (key,))]
+        rows = [dict(r) for r in db.execute("""
+            SELECT c.*, d.evidence AS development_evidence, COALESCE(s.amount,c.amount) AS standard_amount
+            FROM calls c
+            LEFT JOIN legacy_development_receipts d ON d.call_id=c.id AND d.request_id=c.request_id
+                AND c.phase='legacy' AND c.state='settled'
+            LEFT JOIN legacy_standard_charges s ON s.call_id=c.id AND s.request_id=c.request_id
+                AND c.phase='legacy' AND c.state='settled' WHERE c.task=? ORDER BY c.id""", (key,))]
     finally:
         db.close()
-    print(json.dumps(dict(task=key,calls=rows,committed_rmb=str(sum(
-        (Decimal(r["amount"]) for r in rows), Decimal(0)))),ensure_ascii=False,indent=2))
+    for row in rows:
+        row["effective_phase"] = "development" if row["development_evidence"] else row["phase"]
+    totals = {phase: sum((Decimal(r["standard_amount"]) for r in rows if r["effective_phase"] == phase), Decimal(0))
+              for phase in ("development", "evaluation", "legacy")}
+    print(json.dumps(dict(task=key,calls=rows,committed_rmb=str(sum((Decimal(r["amount"]) for r in rows),Decimal(0))),
+                          by_phase_rmb={phase: str(amount) for phase, amount in totals.items()},
+                          evaluation_committed_rmb=str(totals["evaluation"] + totals["legacy"])),
+                     ensure_ascii=False,indent=2))

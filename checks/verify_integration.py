@@ -21,7 +21,7 @@ from agent import inputs, predict
 from composed_candidates import PairChange, propose_pair_changes
 from develop import local_decision
 from features import build
-from models import fit_one, save_bundle
+from models import fit_one, groups, save_bundle
 from paired_text import similar_wording
 from pair_review import nominate_review, slice_moves
 from task_data import data_file, data_root
@@ -29,6 +29,9 @@ from validation import split_rows
 
 
 def check_pairs():
+    text = pd.DataFrame({"a":[" Ａ B", "a   b ", "a"], "b":["C", "c","b c"]})
+    text_groups = groups(text, "text")
+    assert text_groups[0] == text_groups[1] and text_groups[0] != text_groups[2]
     # Include transitive connections, reversed pairs, and capitalization changes.
     rows = []
     for i in range(12):

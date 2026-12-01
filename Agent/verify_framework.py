@@ -131,6 +131,39 @@ def main():
         assert attempt("task-x","10").wait()!=0
         racers=[attempt("task-y","12"),attempt("task-y","12")]
         assert sorted(p.wait()==0 for p in racers)==[False,True]
+        # A development retry cannot consume an evaluation reservation for the same task.
+        dev = dict(cfg, budget_phase="development")
+        budget.reserve("scope-check", Decimal("21"), dev)
+        budget.reserve("scope-check", Decimal("19.99"), cfg)
+        assert attempt("scope-check","0.01").wait() == 0
+        assert attempt("scope-check","0.000001").wait() != 0
+        # An attested historical development receipt never exempts a formal call.
+        with closing(budget.connect()) as db, db:
+            old_id=db.execute("""INSERT INTO calls(task,amount,state,model,source,input_rate,output_rate,request_id)
+                                  VALUES ('legacy-check','19.99','settled','old','archive','2','8','old-id')""").lastrowid
+        assert attempt("legacy-check","1").wait()!=0
+        with closing(budget.connect()) as db, db:
+            db.execute("INSERT INTO legacy_development_receipts VALUES (?,?,?)",(old_id,"old-id","verified-source"))
+        assert attempt("legacy-check","20").wait()==0
+        assert attempt("legacy-check","0.01").wait()!=0
+        official=json.loads((root/"planner.example.json").read_text(encoding="utf-8"))
+        official["key_env"]="TEST_PLANNER_TOKEN"
+        with patch.object(planning,"urlopen") as network:
+            for rates in ((1,4),(0.04,8)):
+                discounted=dict(official,input_rmb_per_million=rates[0],output_rmb_per_million=rates[1])
+                try:
+                    planning.ask(discounted,summary,options,scratch/"invalid-price","price-check")
+                except ValueError as exc:
+                    assert "standard rates" in str(exc)
+                else:
+                    raise AssertionError("Discounted official Flash rates accepted")
+            network.assert_not_called()
+        development=scratch/"development-planner.json"
+        development.write_text(json.dumps(dict(official,budget_phase="development")))
+        blocked=subprocess.run(cli+["develop","--data",str(scratch),"--out",str(scratch/"invalid-submit"),
+                                    "--provider","configured","--planner",str(development),"--submit"],
+                               capture_output=True,text=True)
+        assert blocked.returncode==2 and "evaluation budget phase" in blocked.stderr
         print("PASS pairwise ordering and validation-only, group/time CLI, partition isolation, sample submission order and replay, timeout checkpoint export, mocked usage, restart and concurrent budget cap")
 
 
