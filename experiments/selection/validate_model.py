@@ -1,5 +1,8 @@
 """Score an already locked checkpoint on the validation split."""
 import argparse
+import hashlib
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 from models import features, infer, joblib, np, pd, sha
@@ -24,10 +27,45 @@ def load_locked_run(task, out):
 def evaluate(task, source, out, split="validation"):
     if split not in {"validation", "test"}:
         raise ValueError("Choose a validation or final test split")
-    result, bundle = load_locked_run(task, out)
+    # OS releases the SQLite write lock if a scoring process dies. Serialize both
+    # splits as they share result.json, and recover a previously staged test score.
+    with closing(sqlite3.connect(out / ".scoring.sqlite", timeout=60)) as guard:
+        guard.execute("BEGIN IMMEDIATE")
+        result, bundle = load_locked_run(task, out)
+        if (out / ".pending-test-score.json").exists():
+            publish_test_score(out, result)
+        if split == "test" and ((out / "test-predictions.csv").exists() or "test_score" in result):
+            raise FileExistsError("Final test results already exist in this run. Use a separate run for a new evaluation.")
+        score_locked(task, source, out, split, result, bundle)
+
+
+def publish_test_score(out, result):
+    pending = out / ".pending-test-score.json"
+    metrics = read(pending)
+    target = out / "test-predictions.csv"
+    staged = target.with_suffix(".new")
+    if target.exists():
+        if sha(target) != metrics["test_predictions_sha256"]:
+            raise RuntimeError("Existing test predictions differ from the pending score.")
+    else:
+        if sha(staged) != metrics["test_predictions_sha256"]:
+            raise RuntimeError("Staged predictions differ from the pending score.")
+        staged.replace(target)
+    result.update(metrics)
+    write_json(out / "result.json", result)
+    pending.unlink()
+
+
+def score_locked(task, source, out, split, result, bundle):
     spec=read(task)
     with data_root(source.resolve()) as root:
         paths=task_files(root,spec)[split]
+        input_hashes = {}
+        if split == "test":
+            for key, member in zip(("test", "test_labels"), paths):
+                if member is not None:
+                    with member.open("rb") as stream:
+                        input_hashes[spec[key]] = hashlib.file_digest(stream, "sha256").hexdigest()
         frame=load_labeled(paths,spec)
         x=features(frame,spec,paths[0].parent)
         p=infer(bundle,x)
@@ -46,9 +84,14 @@ def evaluate(task, source, out, split="validation"):
     target=out/f"{split}-predictions.csv"
     tmp=target.with_suffix(".new")
     pred.to_csv(tmp,index=False)
-    tmp.replace(target)
-    result.update(metrics)
-    write_json(out/"result.json",result)
+    if split == "test":
+        metrics.update(test_input_sha256=input_hashes, test_predictions_sha256=sha(tmp))
+        write_json(out / ".pending-test-score.json", metrics)
+        publish_test_score(out, result)
+    else:
+        tmp.replace(target)
+        result.update(metrics)
+        write_json(out/"result.json",result)
     print(f"{split} {metrics[f'{split}_correct']}/{len(actual)}")
 
 

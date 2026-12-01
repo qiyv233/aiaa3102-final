@@ -9,5 +9,5 @@
   "input_rmb_per_million": 2,
   "output_rmb_per_million": 8,
   "official_context_limit": 1048576,
-  "max_output": 512
+  "max_output": 1536
 }

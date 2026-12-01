@@ -123,6 +123,29 @@ def main():
         with closing(budget.connect()) as db:
             rows=db.execute("select state,amount from calls order by id").fetchall()
             assert rows==[("settled","0.0012"),("reserved","10.0005")]
+        with patch.dict(os.environ, {"TEST_PLANNER_TOKEN":"invalid\u00e9"}), patch.object(planning, "urlopen") as network:
+            try:
+                planning.ask(cfg, summary, options, scratch/"unused", "bad-credential")
+            except RuntimeError as exc:
+                assert "no call reserved" in str(exc)
+            else:
+                raise AssertionError("Invalid HTTP credential accepted")
+            network.assert_not_called()
+        with closing(budget.connect()) as db:
+            assert db.execute("select count(*) from calls where task='bad-credential'").fetchone()[0] == 0
+
+        truncated = dict(reply, usage={"prompt_tokens":100, "completion_tokens":50,
+                         "completion_tokens_details":{"reasoning_tokens":50}},
+                         choices=[{"finish_reason":"length", "message":{"content":""}}])
+        with patch.object(planning, "urlopen", return_value=io.BytesIO(json.dumps(truncated).encode())):
+            try:
+                planning.ask(cfg, summary, options, scratch/"truncated", "truncated")
+            except RuntimeError as exc:
+                assert "50/50 output tokens" in str(exc) and "50 reasoning tokens" in str(exc)
+            else:
+                raise AssertionError("An empty paid response was accepted")
+        with closing(budget.connect()) as db:
+            assert db.execute("select state,amount from calls where task='truncated'").fetchone()==("settled","0.0015")
         # A new process cannot reset the remaining budget by choosing a fresh run log.
         command="from budget import reserve; from decimal import Decimal; import json,sys; reserve(sys.argv[1],Decimal(sys.argv[2]),json.loads(sys.argv[3]))"
         def attempt(key,amount):

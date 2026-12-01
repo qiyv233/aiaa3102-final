@@ -6,6 +6,10 @@ from decimal import Decimal
 from pathlib import Path
 
 
+class BudgetExceeded(ValueError):
+    """The next reservation cannot fit within this task's evaluation budget."""
+
+
 def task_key(train_file, spec):
     if spec.get("budget_task_id"):
         return str(spec["budget_task_id"])
@@ -53,7 +57,7 @@ def reserve(task, amount, cfg):
                         WHERE d.call_id=c.id AND d.request_id=c.request_id AND c.state='settled'
                     )))""", (task,)))
                 if total + amount > 20:
-                    raise ValueError("Task budget would exceed RMB 20")
+                    raise BudgetExceeded(f"Task budget would exceed RMB 20: requested RMB {amount}, remaining RMB {20-total}")
             row = db.execute("""INSERT INTO calls
                 (task,amount,state,model,source,input_rate,output_rate,phase) VALUES (?,?,?,?,?,?,?,?)""",
                 (task,str(amount),"reserved",cfg["model"],cfg["price_source"],

@@ -1,0 +1,238 @@
+% Build in this directory with: tectonic report.tex
+% Alternative: pdflatex report.tex (twice). No external figures or datasets required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{153640}
+\definecolor{accent}{HTML}{07665D}
+\definecolor{pale}{HTML}{E5F0EA}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\eyebrow}[1]{{\sffamily\small\bfseries\color{accent}#1}\par}
+\newcommand{\heading}[1]{\vspace{5pt}{\sffamily\bfseries\LARGE\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1\par}\vspace{-2pt}}
+\newcommand{\loc}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\source}[1]{\par{\small\color{accent}\emph{Evidence.} #1}\par}
+\newcommand{\band}[1]{\par\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\sffamily\color{ink}#1\vspace{4pt}}}\par\medskip}
+\newcommand{\pagehead}[2]{\newpage\eyebrow{AIAA 3102 \quad / \quad FINAL PROJECT}\heading{#1}\textit{#2}\par\smallskip}
+\begin{document}
+\eyebrow{AIAA 3102 \quad / \quad FINAL PROJECT REPORT \hfill 1 December 2026}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont\color{ink} A general classification agent\par}
+{\large Autonomous training, model selection and evaluation on two released tasks\par}
+\vspace{4pt}
+\subh{Abstract}
+We built an agent that reads a task description and training files, identifies the prediction target, and uses validation feedback to select and fit a classifier. We evaluated one frozen version on two released course tasks. For headline pairs, putting extra emphasis on changed words reduced the number of correct out-of-fold predictions by 14, so the agent retained its original text model. For coupon acceptance, a response ensemble gained 45 correct predictions in four-fold screening and another 13 relative to the baseline on a separate confirmation set. The frozen models achieved 68.60\% and 78.68\% accuracy on the designated tests. Both official runs used local planning. In a separate public-data experiment, DeepSeek changed the order of trials on dry beans, while final predictions on both public tasks matched the local planner's predictions.
+
+\subh{The released tasks}
+The headline task asks which of two alternatives has the higher click-through rate. The response is a choice within the pair. The coupon task asks whether a respondent would accept an offer in a given driving situation. Each input combines information about the coupon, the trip and the respondent. Accuracy is the fraction of records for which the predicted class matches the course label.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Task & Training records & Correct / test records & Accuracy\\
+\midrule
+Headline clicks & 8,301 pairs & 2,217 / 3,232 & \textbf{68.60\%}\\
+Coupon acceptance & 8,117 responses & 1,996 / 2,537 & \textbf{78.68\%}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subh{Evaluation design}
+Both results come from full refits using the same source fingerprint. The agent selected models using training data, locked its choices, and then ran a separate scoring command. The scores in the table describe the course tests. The later public experiments use different data and a different metric to study transfer and planning.
+
+\source{Submission archive, \loc{freeze.json} and \loc{results/summary.json}. Frozen source fingerprint (prefix): \loc{f0868ad99b08}.}
+
+\pagehead{System design and autonomous selection}{One entry point serves both tasks. The candidate methods and selection rule are specified before the run.}
+\subh{From raw files to a training problem}
+The course wrapper identifies the allowed archive members and invokes the same development command for both tasks. It supplies the appropriate README location and file-access permissions. The agent interprets the description and training schema to build a machine-readable task specification, including the inputs, target and scoring metric. Input structure distinguishes paired text from categorical survey fields. The wrapper's task labels locate files; the agent handles the choice among candidate methods.
+\begin{center}
+\colorbox{pale}{\parbox{0.95\linewidth}{\centering\small\sffamily
+\vspace{4pt}\textbf{Read task and group records}\quad$\longrightarrow$\quad
+\textbf{Fit baseline and inspect errors}\\[3pt]
+$\downarrow$\\[-2pt]
+\textbf{Try eligible candidates}\quad$\longrightarrow$\quad
+\textbf{Compare folds and confirm a gain}\\[3pt]
+$\downarrow$\\[-2pt]
+\textbf{Lock selection, refit on all training rows, and export}\vspace{4pt}}}
+\end{center}
+\subh{Grouping and separation}
+A headline that appears in two pairs connects those records, even if it occurs on opposite sides. The splitter keeps entire connected groups together. For coupons, records with identical complete input rows stay together. This second rule prevents identical feature records from crossing the split; the survey does not supply a verified driver identity for that purpose.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Training partition & Distinct groups & Four-fold ranking & Reserved confirmation\\
+\midrule
+Headline pairs & 6,119 & 6,225 & 2,076\\
+Coupon responses & 7,961 & 6,087 & 2,030\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The overlap audits record zero shared groups between fit and evaluation rows in each pilot, ranking fold and reserved partition. A pilot uses two ranking folds for fitting and a third for feedback. These pilot results guide which candidate to try. Four-fold ranking then compares candidates on the same records.
+\subh{Promotion and final scoring}
+A challenger must beat the incumbent in at least three of four folds and improve pooled accuracy by at least 0.5 percentage points. An eligible challenger must also gain at least 0.5 points on the reserved partition. If no candidate qualifies, the agent retains the incumbent. It refits the selected method on all training records, records the model and decision hashes, and exports predictions through a separate scoring step. Holding back the confirmation data addresses the selection bias that can arise when many choices share one validation estimate [1].
+
+\source{Each task directory contains its intake, protocol, fold assignments, group-overlap audit and challenger record.}
+
+\pagehead{Course experiments and model decisions}{The two runs illustrate both outcomes of the same selection rule.}
+\subh{Headline clicks}
+The baseline compares the headlines using words, character fragments and writing style. Sparse word and character models provide a useful low-cost comparison for text classification [2]. In the pilot feedback fold, the baseline answered 74 of 141 similar-wording pairs correctly (52.5\%), compared with 965 of 1,416 other pairs (68.1\%). The agent tried a candidate emphasizing the words that differed between alternatives.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Representative single model & Correct / 6,225 & Change from baseline\\
+\midrule
+Words, character fragments and style & \textbf{4,136} & ---\\
+Extra emphasis on changed words & 4,122 & $-14$\\
+Word and character TF--IDF & 4,066 & $-70$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The changed-word candidate gained one and three pairs on two folds but lost seventeen and one on the others. No challenger qualified for confirmation. The agent refit \loc{pair_hybrid} on all 8,301 training pairs.
+
+\band{\textbf{Decision log, headline run.} Baseline pilot: 1,039/1,557 correct. Changed-word trial: 1,027. Word/character trial: 1,008. After two trials without a material gain, the planner stopped adding candidates. The final decision record lists \loc{confirmation_scored} as false.}
+\subh{Coupon acceptance}
+The baseline estimates acceptance using responses with similar profiles and offer contexts. The selected ensemble uses a weight of one half on the baseline probability and one sixth each from logistic, boosted and factor-model branches. These weights define one candidate in the pool. The decision to use it came from validation.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparison & Records & Baseline correct & Ensemble correct & Net gain\\
+\midrule
+Four-fold ranking & 6,087 & 4,541 & 4,586 & $+45$\\
+Reserved confirmation & 2,030 & 1,544 & 1,557 & $+13$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The four fold gains were $+19$, $+2$, $+20$ and $+4$. On confirmation, the ensemble corrected 64 baseline errors and introduced 51 new ones. The net gain was $13/2{,}030=0.64$ percentage points. Eleven additional correct predictions would have met the 0.5-point threshold. The agent selected \loc{profile_response_pool} and refit it on all 8,117 responses. The official scores on page 1 measure these final refits on separate data.
+
+\source{Frozen challenger records, per-task event logs and \loc{results/summary.json}. Model weights are defined in \loc{response_structure.py}.}
+
+\pagehead{Transfer and DeepSeek planning}{Public-data experiments tested the same agent on new inputs and isolated the planner's contribution.}
+\subh{Transfer to two multiclass tasks}
+We used the frozen agent code to train fresh classifiers for four news topics and seven dry bean varieties. We sampled each class equally and removed duplicates by story for news and by complete measurement vector for beans. These tasks use macro F1, the arithmetic mean of class-specific F1 scores.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlr@{}}
+\toprule
+Public task & Train & Holdout & Final model & Macro F1\\
+\midrule
+News topics & 1,200 & 400 & Word and character features & 0.73514\\
+Dry bean varieties & 1,260 & 420 & Linear classifier & 0.92402\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subh{A controlled planner comparison}
+Fixed order, local feedback and DeepSeek started with the same baseline and pool. Each could train two of three remaining candidates. The online planner received validation scores and per-class recall; its second decision could use the outcome of the first. Each task had three development splits and one final split. Across the eight splits, the online planner made sixteen actual calls. Independent checks recomputed the scores for all 24 runs and reloaded the six final models.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Dry bean planner & First additional trial & Second trial & Selected model\\
+\midrule
+Local feedback & Randomized trees & Gradient boosting & Linear classifier\\
+DeepSeek & RBF kernel SVM & Gradient boosting & Linear classifier\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both planners returned identical predictions on all 420 dry bean holdout rows and all 400 news rows. Fixed order reached the same two final scores. On eight first-step suggestions, DeepSeek predicted a gain for a weak class: its correct count increased in three cases, stayed level in three and fell in two. The calls could change the route through the candidates, but on these two tasks the evidence supported keeping the less expensive local planner.
+
+\subh{Cost and interpretation}
+The 16 calls consumed 13,392 input and 1,552 output tokens. At the experiment's recorded rates of RMB 2 and RMB 8 per million, respectively, the estimate is RMB 0.0392 before cache discounts. This is one development comparison. Each official course task recorded zero calls, zero tokens and RMB 0 against its individual RMB 20 limit.
+
+\source{Second-round planning experiment: \loc{definition.json}, \loc{results.json}, \loc{prompt-audit.json}, \loc{hypothesis-check.json} and \loc{independent-check.json}.}
+
+\pagehead{Robustness and scope}{Post-freeze checks use training records to assess how strongly the results depend on a split or a refit.}
+\subh{Headline features under alternative group assignments}
+We tested whether combining topic with writing style improved the frozen headline feature set. We kept the same 6,225 training pairs and the same model settings. Only the allocation of connected headline groups to folds changed. Each comparison fits its transformations within the training portion of that fold.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Four-fold assignment & Original correct & With topic features & Net change\\
+\midrule
+Original & 4,136 & 4,198 & $+62$\\
+Alternative 1 & 4,155 & 4,151 & $-4$\\
+Alternative 2 & 4,178 & 4,181 & $+3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The original gain was approximately one percentage point. Reassigning the groups reduced the difference to a handful of predictions and changed its sign once. Because the same pairs appear in each comparison, these are sensitivity checks on a single sample. They offer little support for adding the feature to the released model.
+\subh{Replaying the coupon model and retraining it}
+The archived four-fold run recorded 4,586 correct responses. A later local retrain recorded 4,584 on the same 6,087 rows. A component comparison traced changes to the factor branch, and changing thread counts could also change decisions. The exact cause of the two-row difference remains unresolved. The archived model, predictions and official score remain identified by their hashes. A fresh fit should be evaluated against its own matched baseline.
+\subh{Practical limits and the unseen task}
+The agent can adapt its trial order and select among implemented candidate families. Its measured transfer covers the two released tasks and the two public multiclass evaluations above. These results do not establish performance on every input format. In particular, earlier image-transfer and class-imbalance studies informed candidate design; we do not use their historical scores to measure the submitted agent.
+
+For the unseen task, the course requires the frozen agent to run without human intervention and return predictions and execution logs within 24 hours. The task has not been scored in this report. The supported workflow reads the new README and training inputs, locks the chosen model, and then opens the unlabelled evaluation input for export.
+
+\source{Training-only follow-up: headline split decisions, coupon reference amendment, component comparison and fold retraining records. Unseen-task rules: course assignment, submission and schedule.}
+
+\pagehead{Reproduction and AI use}{Run commands from the extracted submission directory. The course archive is supplied separately.}
+\subh{Environment and replay}
+Use 64-bit Python 3.11 in a new virtual environment and install the project dependencies listed in the package. In PowerShell:
+{\small
+\begin{verbatim}
+py -3.11 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r Agent/requirements.txt
+$archive = Read-Host "Path to final_project_tasks.zip"
+\end{verbatim}
+}
+To replay a saved model on the released validation input, the following example writes a new CSV. It leaves the archived run untouched.
+{\small
+\begin{verbatim}
+& $py Agent/agent.py predict --model results/headline/model.joblib `
+    --data $archive --input final_project_tasks/headlines_ctr_clean/val.csv `
+    --output headline-replay.csv
+\end{verbatim}
+}
+For a new training run, use an unused output directory. This example trains both released tasks without opening their designated tests.
+{\small
+\begin{verbatim}
+foreach ($task in 'headline','coupon') {
+    & $py run_course.py train $task --data $archive --runs runs/rebuild
+    if ($LASTEXITCODE -ne 0) { throw "Training failed: $task" }
+}
+\end{verbatim}
+}
+The designated final scoring command is \loc{Agent/agent.py validate --split test} with \loc{--data} pointing to the course archive and \loc{--out} to the locked task run. For an unseen archive, use:
+{\small
+\begin{verbatim}
+$unseen = Read-Host "Path to unseen task archive"
+& $py Agent/agent.py develop --data $unseen --out runs/unseen `
+    --provider local --strengthen --submit
+\end{verbatim}
+}
+\subh{Audit trail and use of AI tools}
+\loc{freeze.json} binds the release to source and decision records. \loc{results/summary.json} links each task to its model and prediction hashes. The training and test access logs record the files opened at each stage. The package README gives full replay and checksum instructions.
+
+OpenAI Codex assisted with design, implementation, debugging, verification and report preparation. DeepSeek was also used during development for planning and semantic experiments. The official course runs started from the original training data without importing development labels, votes or checkpoints. Detailed development usage is documented separately in \loc{AI_USAGE.md}.
+
+\subh{Methodological references}
+{\small [1] G. C. Cawley and N. L. C. Talbot. On over-fitting in model selection and subsequent selection bias in performance evaluation. \textit{JMLR}, 11:2079--2107, 2010.\par
+[2] S. Wang and C. D. Manning. Baselines and bigrams: Simple, good sentiment and topic classification. \textit{Proceedings of ACL}, 2012, pp. 90--94.\par}
+
+\pagehead{Addendum: a live DeepSeek decision on Wine}{Development check on the public scikit-learn Wine dataset. Repository revision 3551d4d; course test data were excluded.}
+\subh{The experiment}
+We gave the agent a README, 133 labelled training rows, 45 unlabelled holdout rows and a submission template with its identifiers in reverse order. A stratified split (seed 2041) defined the holdout. The planner could recommend one additional candidate or end the search. DeepSeek received the training feedback and available actions. The evaluation script retained the holdout labels separately.
+
+\subh{What DeepSeek decided}
+The baseline linear model classified all 25 examples in the training feedback fold correctly. DeepSeek cited that result and returned \loc{stop}. The agent accepted the action, completed four-fold ranking, retained the linear model, refit it on the 133 training rows and exported the predictions in template order. Scoring by identifier gave \textbf{43/45 correct and macro F1 0.95631}. Loading the saved model in another process reproduced the submission byte for byte. The online decision ended the search before any additional candidate was trained. The local fallback run produced the same predictions; this experiment demonstrates an operational planning decision, with no observed holdout gain.
+
+\subh{What the two provider receipts show}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Response & Output cap & Input tokens & Output tokens & Standard cost (RMB)\\
+\midrule
+No parseable decision & 192 & 349 & 192 & 0.002234\\
+Accepted decision: stop & 1,536 & 349 & 565 & 0.005218\\
+\midrule
+Total with receipts & & 698 & 757 & \textbf{0.007452}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At the smaller cap, all 192 output tokens were reasoning tokens and the agent reverted to local planning. The successful response used 487 reasoning tokens within its 565 output tokens. Costs above use the project's standard rates without a cache discount. A separate earlier credential-encoding failure produced a ledger reservation and no provider receipt. It is excluded from the settled total.
+
+\subh{Changes verified after the run}
+The development template now allows 1,536 output tokens. The planner validates credential formatting before making a reservation, and records whether a paid response exhausted its output allowance. Budget refusals can be distinguished from a malformed response. The scorer also preserves an existing final result and records the hashes of the scored data files and predictions. These changes apply to the development code. The course scores on page 1 refer to the archived frozen models.
+
+\source{Development receipts, selected action and prediction fingerprints are summarised in the accompanying repository record, \loc{evidence/live-wine/results.json}.}
+
+\end{document}
