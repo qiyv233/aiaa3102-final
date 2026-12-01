@@ -1,0 +1,105 @@
+{
+  "git_commit": "3551d4d9a207ffb01c0a56764080c5795e9cd320",
+  "data": "sklearn.datasets.load_wine",
+  "split_seed": 2041,
+  "stratified": true,
+  "training_rows": 133,
+  "holdout_rows": 45,
+  "holdout_correct": 43,
+  "macro_f1": 0.956306135357369,
+  "model": "deepseek-flash",
+  "max_new_actions": 1,
+  "training_feedback": {
+    "correct": 25,
+    "rows": 25
+  },
+  "standard_rate_rmb_per_million": {
+    "input": 2,
+    "output": 8
+  },
+  "settled_cost_rmb": "0.007452",
+  "attempts": [
+    {
+      "attempt": 1,
+      "cap": 192,
+      "error": [
+        "UnicodeEncodeError"
+      ],
+      "decisions": [],
+      "receipts": [],
+      "unsettled_reservations": 1,
+      "selected": [
+        "linear"
+      ],
+      "prediction_sha256": "555c92ad3db4b861e3903383669a61803af03401291d00adf6cd5c41dc3fe22f",
+      "replay_matches": true
+    },
+    {
+      "attempt": 2,
+      "cap": 192,
+      "error": [
+        "JSONDecodeError"
+      ],
+      "decisions": [],
+      "receipts": [
+        {
+          "amount": "0.002234",
+          "usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 192,
+            "total_tokens": 541,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 192
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 349
+          }
+        }
+      ],
+      "unsettled_reservations": 0,
+      "selected": [
+        "linear"
+      ],
+      "prediction_sha256": "555c92ad3db4b861e3903383669a61803af03401291d00adf6cd5c41dc3fe22f",
+      "replay_matches": true
+    },
+    {
+      "attempt": 3,
+      "cap": 1536,
+      "error": [],
+      "decisions": [
+        {
+          "action": "stop",
+          "evidence": "The linear trial achieved perfect validation performance: 25/25 correct, accuracy 1.0, and macro_f1 1.0, including 25/25 correct on common_categories. Since the metric is already at its maximum, another model cannot improve the observed validation score, so stop and confirm this best candidate."
+        }
+      ],
+      "receipts": [
+        {
+          "amount": "0.005218",
+          "usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 565,
+            "total_tokens": 914,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 487
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 221
+          }
+        }
+      ],
+      "unsettled_reservations": 0,
+      "selected": [
+        "linear"
+      ],
+      "prediction_sha256": "555c92ad3db4b861e3903383669a61803af03401291d00adf6cd5c41dc3fe22f",
+      "replay_matches": true
+    }
+  ]
+}

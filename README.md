@@ -134,6 +134,12 @@ $env:AIAA_RESNET18_WEIGHTS = (Resolve-Path weights/resnet18-f37072fd.pth).Path
 & $py Agent/reviews_study.py Agent/data/sentiment-uci.zip runs/review-stress
 ```
 
+## 当前开发版的真实在线验证
+
+公开 Wine 三分类任务用 133 条记录训练，另留 45 条评分。DeepSeek 官方接口读取训练反馈后，依据基线在反馈折答对 25/25，选择停止新增试训。程序全量拟合线性模型，提交文件答对 43/45，宏 F1 为 0.95631，重新加载模型得到相同文件。两笔有回执的调用按标准价合计 0.007452 元（含一次截断）。[调用与预测核对记录](evidence/live-wine/results.json) · [英文报告](evidence/live-wine/report.pdf)
+
+开发版模板将输出上限设为 1,536 token。已有配置可单独调整 `max_output`。接口返回空决策时，先按回执结算，再记录可核对的原因并转用本地规划。正式测试评分只允许在同一目录首次写入，已评分的目录会在读取评测输入前停止。独立重评请使用新的锁定运行目录。评分记录附输入数据文件和预测文件的 SHA-256。
+
 ## 正式运行和可选规划器
 
 正式的 `develop` 入口支持 accuracy、balanced_accuracy、二分类 F1、macro_f1、micro_f1 和 weighted_f1。二分类 F1 需要题目声明正类。训练使用分组反馈和确认划分，锁定之后才交给独立评分器。计算预算按墙钟时间设置，导出预测另需耗时。需要旧入口的实验指标时见相应脚本。

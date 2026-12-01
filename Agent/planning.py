@@ -36,7 +36,9 @@ def ask(cfg, summary, choices, ledger, task):
     if model.lower() in {"deepseek-flash", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp",
                           "deepseek-v4.1-flash-1017"} and (pin, pout) != (2, 8):
         raise ValueError("Use the 2026-10-21 Flash standard rates of RMB 2/8 per million input/output tokens")
-    key = os.environ[cfg["key_env"]]
+    key = os.environ.get(cfg["key_env"], "").strip()
+    if not key or not key.isascii() or any(not 33 <= ord(char) <= 126 for char in key):
+        raise RuntimeError("Planner credential is missing or contains invalid header characters; no call reserved.")
     context, output = int(cfg["official_context_limit"]), int(cfg.get("max_output", 512))
     if not (pin.is_finite() and pout.is_finite() and pin > 0 and pout > 0 and context >= output > 0):
         raise ValueError("Invalid full-price rates or token caps.")
@@ -72,7 +74,18 @@ def ask(cfg, summary, choices, ledger, task):
     budget.settle(call, amount, n, m, result.get("id"))
     record(ledger, {"task": task, "event": "settled", "call": call, "amount": str(amount), "model": model,
                     "request_id": result.get("id"), "usage": usage})
-    reply = json.loads(result["choices"][0]["message"]["content"])
+    item = result["choices"][0]
+    content = item.get("message", {}).get("content")
+    reasoning = usage.get("completion_tokens_details") or {}
+    exhausted = item.get("finish_reason") == "length" or m == output
+    try:
+        reply = json.loads(content) if isinstance(content, str) else None
+    except json.JSONDecodeError:
+        reply = None
+    if not isinstance(reply, dict) or not all(isinstance(reply.get(field), str) for field in ("action", "reason")):
+        detail = "output limit reached" if exhausted else "no valid decision"
+        raise RuntimeError(f"Planner returned {detail}: {m}/{output} output tokens, "
+                           f"{reasoning.get('reasoning_tokens', 'unreported')} reasoning tokens. Usage settled.")
     if reply["action"] not in choices:
-        raise ValueError("Planner proposed an unavailable action.")
+        raise RuntimeError("Planner proposed an unavailable action. Usage settled.")
     return reply["action"], str(reply["reason"])

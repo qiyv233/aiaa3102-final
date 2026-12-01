@@ -402,7 +402,7 @@ def run(args, root, out):
                 except Exception as exc:
                     api_enabled=False
                     record(event="planner_unavailable",error_type=type(exc).__name__,
-                           detail=str(exc)[:180] if isinstance(exc,RuntimeError) else type(exc).__name__)
+                           detail=str(exc)[:180] if isinstance(exc,(RuntimeError,budget.BudgetExceeded)) else type(exc).__name__)
             if decision is not None:
                 name=decision["action"]
                 record(event="decision",origin="configured",**decision)

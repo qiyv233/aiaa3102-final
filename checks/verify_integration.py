@@ -220,6 +220,14 @@ def check_models(tmp):
     scored=json.loads((tmp/"result.json").read_text(encoding="utf-8"))
     assert scored["test_correct"]==scored["test_rows"]==len(y)
     assert (tmp/"test-predictions.csv").exists() and "validation_score" not in scored
+    initial_files={name:(tmp/name).read_bytes() for name in ("test-predictions.csv","result.json")}
+    assert scored["test_predictions_sha256"] == fingerprint(tmp/"test-predictions.csv")
+    assert scored["test_input_sha256"]
+    second=subprocess.run([*cli,"validate","--split","test","--data",str(tmp/"never-opened.zip"),"--out",str(tmp)],
+                          capture_output=True,text=True)
+    assert second.returncode and "Final test results already exist" in second.stderr
+    assert all((tmp/name).read_bytes()==content for name,content in initial_files.items())
+
 
 
 def check_legacy_images(tmp):
