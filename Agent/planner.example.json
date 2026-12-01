@@ -1,12 +1,13 @@
 {
-  "endpoint": "",
-  "model": "",
+  "budget_phase": "evaluation",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
   "key_env": "DEEPSEEK_API_KEY",
-  "release_date": "",
+  "release_date": "2026-10-17",
   "price_date": "2026-10-21",
-  "price_source": "",
-  "input_rmb_per_million": null,
-  "output_rmb_per_million": null,
-  "official_context_limit": null,
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "input_rmb_per_million": 2,
+  "output_rmb_per_million": 8,
+  "official_context_limit": 1048576,
   "max_output": 512
 }

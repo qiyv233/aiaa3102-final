@@ -1,0 +1,96 @@
+{
+  "protocol": {
+    "dataset": "FinancialPhraseBank-v1.0/Sentences_75Agree.txt",
+    "source_sha256": "0e1a06c4900fdae46091d031068601e3773ba067c7cecb5b0da1dcba5ce989a6",
+    "split": "first fold of shuffled stratified grouped 5-fold, seed 3102; inner 3 folds seed 113",
+    "objective": "macro F1",
+    "base": {
+      "view": "both",
+      "word_max": 2,
+      "char_max": 4,
+      "balanced": false,
+      "C": 1.0,
+      "head": "lr"
+    },
+    "local_extra": {
+      "view": "both",
+      "word_max": 2,
+      "char_max": 4,
+      "balanced": true,
+      "C": 1.0,
+      "head": "lr"
+    },
+    "extra_candidates_per_arm": 1,
+    "selection": "keep extra only if pooled inner OOF macro F1 exceeds shared base; ties prefer base",
+    "evaluation": "single grouped outer partition, one pass after both decisions locked",
+    "group": "NFKC, lowercase, strip spaces and punctuation, mask numbers; remove conflicting duplicate groups",
+    "hypothesis": "proposer must name one target and one at-risk class and forecast recall directions",
+    "limitations": "No issuer/article identifiers. Similar reports may remain in separate groups."
+  },
+  "request": {
+    "model": "deepseek-flash",
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 650,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Design ONE new compositional text classifier based on training-fold errors, optimizing macro F1. You receive an anonymized aggregate confusion matrix (rows truth, columns prediction), never outer scores. Return a JSON object {recipe, target, risk, rationale}. Target denotes the label whose recall you predict rises; risk denotes a different label whose recall you predict falls, relative to the shared baseline. Explain using the confusion counts. Use exactly the baseline recipe keys. view: word, char, both; word_max: integer 1..3, char_max: integer 3..5, balanced: boolean, C: 0.05..5, head: lr or svm. The fixed control tries balancing the baseline. A duplicate is recorded as such. No code."
+      },
+      {
+        "role": "user",
+        "content": "{\"recipe\": {\"view\": \"both\", \"word_max\": 2, \"char_max\": 4, \"balanced\": false, \"C\": 1.0, \"head\": \"lr\"}, \"labels\": [\"negative\", \"neutral\", \"positive\"], \"confusion\": [[135, 124, 77], [7, 1679, 31], [17, 256, 436]], \"recall\": [0.4017857142857143, 0.9778683750728014, 0.614950634696756], \"macro_f1\": 0.7102283871558798}"
+      }
+    ]
+  },
+  "proposal": {
+    "recipe": {
+      "view": "both",
+      "word_max": 2,
+      "char_max": 4,
+      "balanced": false,
+      "C": 1.0,
+      "head": "lr"
+    },
+    "target": "negative",
+    "risk": "neutral",
+    "rationale": "The confusion matrix shows negative truth is largely misabsorbed into neutral (124 of 336 negative examples) and positive (77), giving negative recall only 0.40 while neutral recall is saturated at 0.98. Because the combined word+char model at a moderate C=1.0 with no balancing keeps a decision boundary shifted toward neutral, sharpening the char n-gram range (char_max=4) should help separate negative's short negating cues from neutral's long review-like text; target negative is therefore predicted to rise. The cost is that some currently neutral predictions sitting on the negative-neutral border will flip into negative, so neutral is predicted to fall. Macro F1 should improve because negative recall has the largest headroom."
+  },
+  "returned_model": "deepseek-flash",
+  "tokens": {
+    "prompt_tokens": 315,
+    "completion_tokens": 210
+  },
+  "development_rmb": "0.00231",
+  "inner_macro_f1": {
+    "baseline": 0.7102283871558798,
+    "local": 0.7861291431064719,
+    "deepseek": 0.7102283871558798
+  },
+  "selection": {
+    "local": "local",
+    "deepseek": "baseline"
+  },
+  "outer": {
+    "baseline": 0.7980906909613535,
+    "local": 0.8190776502757294,
+    "deepseek": 0.7980906909613535,
+    "ds_candidate": 0.7980906909613535,
+    "negative": {
+      "count": 84,
+      "baseline_correct": 50,
+      "candidate_correct": 50
+    },
+    "neutral": {
+      "count": 429,
+      "baseline_correct": 421,
+      "candidate_correct": 421
+    },
+    "corrected": 24,
+    "spoiled": 27
+  }
+}

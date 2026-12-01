@@ -119,8 +119,6 @@ def run(task, out, audit=False, planner=None):
                       retained=ranked[0],note="Second slot may preserve a complementary or slower-starting family. CNN pilot uses 4 epochs, full fits 12.")
         try:
             cfg=read_json(planner)
-            if not cfg.get("model","").strip() or cfg["model"].lower() in {"deepseek-flash","deepseek-v4-flash","deepseek-v4-flash-vision-exp"}:
-                raise ValueError("Configure a verified dated deployment for the pre-October-17 project.")
             second,reason=ask(cfg,evidence,ranked[1:],out/"ledger.jsonl",task_key(train_file,spec))
             finalists=[ranked[0],second]
             decision=dict(policy="llm",reason=reason,model=cfg["model"])

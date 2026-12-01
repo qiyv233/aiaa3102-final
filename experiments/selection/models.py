@@ -90,6 +90,10 @@ def groups(x, kind, group_field=None):
             with Image.open(path) as img:
                 return hashlib.sha256(str((img.size,img.mode)).encode() + img.tobytes()).hexdigest()
         return pd.factorize(pd.Index([pixel_key(p) for p in x.iloc[:, 0]]), sort=True)[0]
+    if kind == "text":
+        normalized = x.apply(lambda col: col.astype("string").str.normalize("NFKC").str.casefold()
+                             .str.split().str.join(" "))
+        return pd.MultiIndex.from_frame(normalized).factorize(sort=True)[0]
     if kind != "pair":
         return pd.MultiIndex.from_frame(x).factorize(sort=True)[0]
     return pair_groups(x)
@@ -196,6 +200,9 @@ def fit_one(name, kind, x, y, classes):
         model.steps[-1][1].set_params(min_samples_leaf=4)
     elif name in {"trees","linear","balanced_linear","word","char","gradient","color"}:
         model = build("table" if kind == "categorical" else kind, name, x, 113)
+    elif name == "balanced_union" and kind == "text":
+        model = candidate(kind, "union", x, 113)
+        model.set_params(logisticregression__class_weight="balanced")
     else:
         model = candidate(kind, name, x, 113)
     return model.fit(x, y)

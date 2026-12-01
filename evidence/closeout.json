@@ -1,0 +1,163 @@
+{
+  "base_commit": "df68e87c6408ad0c339d15845a952c5b947098e1",
+  "candidate_source_version": "c4c84d31d1d6bb10d660790834b6b83c92cd55c834571c047bb36731a7249966",
+  "frozen_source_version": "f0868ad99b08a6b5cf6fca14ff6de18daac2472a1b91a9266f363d56b98eff3f",
+  "course_train_only": {
+    "headline": {
+      "archived_correct": 2217,
+      "archived_rows": 3232,
+      "training_rows": 8301,
+      "trained_model": [
+        "pair_hybrid"
+      ],
+      "new_model_sha256": "6c204560a3fb7d6d04864cab6f072b87fe618b89be7cb5c31c04a404e3487341",
+      "archived_confirmation": {
+        "event": "selection_lock",
+        "winner": [
+          "pair_hybrid"
+        ],
+        "reason": "no_consistent_gain",
+        "confirmation_scored": false
+      },
+      "current_confirmation": {
+        "event": "selection_lock",
+        "winner": [
+          "pair_hybrid"
+        ],
+        "reason": "no_consistent_gain",
+        "confirmation_scored": false
+      },
+      "permitted_training_files": [
+        "README.md",
+        "train.csv"
+      ],
+      "replay": {
+        "task": "headline",
+        "training_input": "final_project_tasks/headlines_ctr_clean/train.csv",
+        "rows": 8301,
+        "same_labels": 8301,
+        "max_probability_difference": 0.0,
+        "model_bytes_identical": false
+      }
+    },
+    "coupon": {
+      "archived_correct": 1996,
+      "archived_rows": 2537,
+      "training_rows": 8117,
+      "trained_model": [
+        "profile_response_pool"
+      ],
+      "new_model_sha256": "c83528cb9dc639f376e5c9ae20f78b61a86b5f2771f98fc7353447af0e3d1453",
+      "archived_confirmation": {
+        "event": "selection_lock",
+        "winner": [
+          "profile_response_pool"
+        ],
+        "confirmation_scored": true,
+        "rows": 2030,
+        "incumbent_score": 0.7605911330049261,
+        "challenger_score": 0.7669950738916256,
+        "decision_threshold": null,
+        "incumbent_correct": 1544,
+        "challenger_correct": 1557,
+        "corrected": 64,
+        "lost": 51,
+        "reason": "positive_confirmation_gain"
+      },
+      "current_confirmation": {
+        "event": "selection_lock",
+        "winner": [
+          "profile_response_pool"
+        ],
+        "confirmation_scored": true,
+        "rows": 2030,
+        "incumbent_score": 0.7605911330049261,
+        "challenger_score": 0.7679802955665025,
+        "decision_threshold": null,
+        "incumbent_correct": 1544,
+        "challenger_correct": 1559,
+        "corrected": 64,
+        "lost": 49,
+        "reason": "positive_confirmation_gain"
+      },
+      "permitted_training_files": [
+        "C_train.npy",
+        "Readme.md",
+        "y_train.npy"
+      ],
+      "replay": {
+        "task": "coupon",
+        "training_input": "final_project_tasks/in_vehicle_coupon_recommendation/C_train.npy",
+        "rows": 8117,
+        "same_labels": 8092,
+        "max_probability_difference": 0.03264220308423804,
+        "model_bytes_identical": false
+      }
+    }
+  },
+  "public_validation": {
+    "hwu": {
+      "rows": 1076,
+      "correct": 969,
+      "accuracy": 0.9005576208178439,
+      "classes": 64,
+      "macro_f1": 0.8852800178896022,
+      "train_text_overlap": 0,
+      "validation_sha256": "eb01a1b121c26f713d97a92e464012bbffe50d79e0111930e0dceadbc5e3addb",
+      "predictions_sha256": "e337f7d25df56677d60e49f6be3566cc45245fcedbf847290beb95ee4a436af5"
+    },
+    "banking_77": {
+      "rows": 1540,
+      "correct": 1398,
+      "accuracy": 0.9077922077922078,
+      "classes": 77,
+      "macro_f1": 0.9072959819840032,
+      "train_text_overlap": 0,
+      "validation_sha256": "b3dccbc70f6dcb4fd7d8d57921e2a1e96be768b4e30a1062d7259c287599c426",
+      "predictions_sha256": "9216022978ba54638c88ce06d91b0e9ccb85c9a572b1a68e771de56afb00efd2"
+    },
+    "digits": {
+      "correct": 358,
+      "rows": 360,
+      "matching_directory_and_zip": true
+    },
+    "macro_text_confirmation": {
+      "event": "selection_lock",
+      "winner": [
+        "balanced_union"
+      ],
+      "confirmation_scored": true,
+      "rows": 683,
+      "incumbent_score": 0.7863285463503328,
+      "challenger_score": 0.7934096338171042,
+      "decision_threshold": null,
+      "incumbent_correct": 579,
+      "challenger_correct": 576,
+      "corrected": 18,
+      "lost": 21,
+      "reason": "positive_confirmation_gain"
+    },
+    "macro_text_quota_fixture": {
+      "rows": 2731,
+      "training_only": true,
+      "decisions": [
+        "union",
+        "balanced_union"
+      ],
+      "model_sha256": "3e485e06911e0a19fb8366856604ff7eb8a66fa370f5110fcc5aafce656b6e77",
+      "group_checks": 6,
+      "paid_calls": 0,
+      "reload_rows": 50,
+      "status": "completed"
+    }
+  },
+  "new_llm_calls": 0,
+  "verified_frozen_manifest_entries": 1719,
+  "regression_checks": {
+    "framework": "PASS",
+    "integration": "PASS",
+    "intake": "32/32 passed",
+    "frozen": "Verified 1719 manifest entries"
+  },
+  "archived_submission_sha256": "78f91431890bccd0280fd2edc05fb80f93f90288ab50164402c18123c30087c4"
+}
