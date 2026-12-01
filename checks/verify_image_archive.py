@@ -15,6 +15,22 @@ from sklearn.model_selection import train_test_split
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def compare_predictions(expected_path, actual_path, rows):
+    columns = ["prediction", *(f"p_{label}" for label in range(10))]
+    expected, actual = (pd.read_csv(path, float_precision="round_trip")
+                        for path in (expected_path, actual_path))
+    for frame in (expected, actual):
+        assert list(frame.columns) == columns and len(frame) == rows
+        assert frame["prediction"].isin(range(10)).all()
+    np.testing.assert_array_equal(expected["prediction"], actual["prediction"])
+    left, right = (frame.iloc[:, 1:].to_numpy(dtype=float) for frame in (expected, actual))
+    for probabilities in (left, right):
+        assert ((probabilities >= 0) & (probabilities <= 1)).all()
+    # Different processes can round the same prediction a few floating-point bits apart.
+    np.testing.assert_allclose(left, right, rtol=0, atol=1e-14, equal_nan=False)
+    return float(np.max(np.abs(left - right)))
+
+
 def run(out):
     out.mkdir(parents=True, exist_ok=False)
     dataset = out / "digits"
@@ -42,6 +58,7 @@ def run(out):
     cli = [sys.executable, "-B", str(ROOT/"Agent/agent.py")]
     reference = None
     reference_partition = None
+    max_probability_difference = 0.0
     for name, source, other in (("directory", dataset, archive), ("archive", archive, dataset)):
         folder = out / name
         subprocess.run([*cli, "develop", "--data", str(source), "--out", str(folder),
@@ -55,13 +72,15 @@ def run(out):
         replay = folder / "cross-format.csv"
         subprocess.run([*cli, "predict", "--model", str(folder/"model.joblib"), "--data", str(other),
                         "--input", "val.csv", "--output", str(replay)], check=True)
-        prediction = (folder/"validation-predictions.csv").read_bytes()
+        prediction = folder/"validation-predictions.csv"
         partition = (folder/"partition.csv").read_bytes()
-        assert replay.read_bytes() == prediction
+        max_probability_difference = max(max_probability_difference, compare_predictions(prediction, replay, len(val)))
         if reference is not None:
-            assert reference == prediction and reference_partition == partition
+            assert reference_partition == partition
+            max_probability_difference = max(max_probability_difference, compare_predictions(reference, prediction, len(val)))
         reference, reference_partition = prediction, partition
-    print(f"Identical directory/ZIP partitions, predictions and both cross-format replays on {len(val)} images")
+    print(f"Identical partitions and labels on {len(val)} images; "
+          f"maximum probability difference across directory/ZIP and both replays: {max_probability_difference:.3g}")
 
 
 if __name__ == "__main__":

@@ -51,7 +51,6 @@ def diagnostics(kind, fit, held):
 
 
 DETAIL = {
-    "balanced_union":"give classes equal total training weight in the word and character classifier",
     "profile_response_pool":"estimate preferences from repeated profiles and situations using complementary models",
     "text_margin_neighbors":"compare word and subword margins with votes from similar training texts",
     "framing_rank":"compare phrase openings, endings and sequences of lexical categories",
@@ -219,9 +218,6 @@ def run(args, root, out):
         names=[*names,"pair_hybrid_stronger_penalty","pair_style"]
     if kind=="categorical":
         names=[*names,"catboost_shallow","trees_min_leaf4"]
-    if args.strengthen and kind=="text" and objective.metric=="macro_f1":
-        anchor="union"
-        names=[anchor,"balanced_union",*(name for name in names if name!=anchor)]
     scheduled=[]
     allowed=None
     repeat_seed=7919 if args.repeat_ranking else None

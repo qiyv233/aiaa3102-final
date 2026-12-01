@@ -53,14 +53,11 @@ def ask(cfg, summary, choices, ledger, task):
         )},
         {"role": "user", "content": json.dumps({"observations": summary, "actions": choices})},
     ]
-    try:
-        call, reserve, output = budget.reserve_planner(task, context, output, cfg)
-    except budget.BudgetLimit as exc:
-        record(ledger, {"task": task, "event": "budget_limit", "phase": "evaluation", "detail": str(exc)})
-        raise
     payload = {"model": model, "max_tokens": output, "messages": messages}
     request = Request(url, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + key})
+    reserve = (context * pin + output * pout) / 1000000
+    call = budget.reserve(task, reserve, cfg)
     record(ledger, {"task": task, "call": call, "event": "reserved", "amount": str(reserve), "model": model,
                     "price_source": cfg["price_source"], "input_rate": str(pin), "output_rate": str(pout),
                     "phase": cfg.get("budget_phase", "evaluation"), "input_token_bound": context,

@@ -137,25 +137,6 @@ def main():
         budget.reserve("scope-check", Decimal("19.99"), cfg)
         assert attempt("scope-check","0.01").wait() == 0
         assert attempt("scope-check","0.000001").wait() != 0
-        # A bounded response fits while the requested maximum would be refused.
-        capped=dict(cfg,input_rmb_per_million=2,output_rmb_per_million=8,max_output=512)
-        budget.reserve("short",Decimal("17.9992"),capped)
-        with patch.object(planning,"urlopen",return_value=io.BytesIO(json.dumps(reply).encode())) as network:
-            planning.ask(capped,summary,options,scratch/"short.jsonl","short")
-        assert json.loads(network.call_args.args[0].data)["max_tokens"] == 100
-        short_events=[json.loads(line) for line in (scratch/"short.jsonl").read_text().splitlines()]
-        assert Decimal(short_events[0]["amount"]) == Decimal("2.0008")
-        assert Decimal(short_events[1]["amount"]) == Decimal("0.00036")
-        budget.reserve("too-short",Decimal("17.9995"),capped)
-        with patch.object(planning,"urlopen") as network:
-            try:
-                planning.ask(capped,summary,options,scratch/"blocked.jsonl","too-short")
-            except budget.BudgetLimit:
-                pass
-            else:
-                raise AssertionError("request below minimum output should fall back")
-            network.assert_not_called()
-        assert json.loads((scratch/"blocked.jsonl").read_text())["event"]=="budget_limit"
         # An attested historical development receipt never exempts a formal call.
         with closing(budget.connect()) as db, db:
             old_id=db.execute("""INSERT INTO calls(task,amount,state,model,source,input_rate,output_rate,request_id)

@@ -35,25 +35,7 @@ def connect():
     return db
 
 
-class BudgetLimit(ValueError):
-    """The next request cannot fit within this task's evaluation balance."""
-
-
 def reserve(task, amount, cfg):
-    call, _, _ = _reserve(task, amount, cfg)
-    return call
-
-
-def reserve_planner(task, context, output, cfg):
-    pin = Decimal(str(cfg["input_rmb_per_million"]))
-    pout = Decimal(str(cfg["output_rmb_per_million"]))
-    minimum = cfg.get("min_output", min(64, output))
-    if type(minimum) is not int or not 0 < minimum <= output:
-        raise ValueError("min_output must be between 1 and max_output")
-    return _reserve(task, (context * pin + output * pout) / 1000000, cfg, output, minimum, pout / 1000000)
-
-
-def _reserve(task, amount, cfg, output=None, minimum=None, unit=None):
     phase = cfg.get("budget_phase", "evaluation")
     if phase not in {"evaluation", "development"} or not amount.is_finite() or amount < 0:
         raise ValueError("Invalid budget phase or reservation")
@@ -71,19 +53,12 @@ def _reserve(task, amount, cfg, output=None, minimum=None, unit=None):
                         WHERE d.call_id=c.id AND d.request_id=c.request_id AND c.state='settled'
                     )))""", (task,)))
                 if total + amount > 20:
-                    remaining = Decimal(20) - total
-                    if output is not None:
-                        input_cost = amount - output * unit
-                        if remaining >= input_cost + minimum * unit:
-                            output = int((remaining - input_cost) // unit)
-                            amount = input_cost + output * unit
-                    if amount > remaining:
-                        raise BudgetLimit(f"Available RMB {remaining}; request requires a larger guaranteed allowance")
+                    raise ValueError("Task budget would exceed RMB 20")
             row = db.execute("""INSERT INTO calls
                 (task,amount,state,model,source,input_rate,output_rate,phase) VALUES (?,?,?,?,?,?,?,?)""",
                 (task,str(amount),"reserved",cfg["model"],cfg["price_source"],
                  str(cfg["input_rmb_per_million"]),str(cfg["output_rmb_per_million"]),phase))
-            return row.lastrowid, amount, output
+            return row.lastrowid
     finally:
         db.close()
 

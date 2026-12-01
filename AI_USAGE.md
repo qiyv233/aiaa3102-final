@@ -14,4 +14,4 @@ OpenAI Codex 参与了项目材料梳理、方法比较、代码实现、调试�
 
 ## 12 月 1 日开发补充
 
-使用 DeepSeek V4.1 Flash 1017 对公开金融文本的训练折混淆计数提出一次候选，输入 315 token、输出 210 token，按课程标准价为 0.002310 元。调用产生了与基线相同的参数；本地程序复用基线并在公开留出上核对了原提案。请求、参数及汇总结果见[公开实验记录](studies/financial_phrasebank/evidence.json)。Codex 协助完成预算代码、测试、交付校验和本次整理。新增开发实验和课程题的原冻结运行分别登记。
+使用 DeepSeek V4.1 Flash 1017 对公开金融文本的训练折混淆计数提出一次候选，输入 315 token、输出 210 token，按课程标准价为 0.002310 元。调用产生了与基线相同的参数；本地程序复用基线并在公开留出上核对了原提案。请求、参数及汇总结果见[公开实验记录](https://github.com/qiyv233/aiaa3102-final/blob/0c5a75e3cc0d7822be2a3591d0035f9adf62ed5b/studies/financial_phrasebank/evidence.json)。Codex 协助完成预算代码、测试、交付校验和本次整理。新增开发实验和课程题的原冻结运行分别登记。
