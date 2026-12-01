@@ -1,0 +1,502 @@
+{
+  "final_commit": "7e8c18f89ed589823ebd65be097fe880b2f21855",
+  "tested_source_tree": "835954c8984c75cc7fcdfb68978dc691c479751e",
+  "course": {
+    "headline": {
+      "training_rows": 8301,
+      "selected": [
+        "pair_hybrid"
+      ],
+      "course_validation": {
+        "rows": 940,
+        "correct": 644,
+        "accuracy": 0.6851063829787234,
+        "independent_rescore": true,
+        "predictions_sha256": "ceccb71511d16e851375ba288c2befeccdc42860e5e3cee81835ce54cb6ad01e"
+      },
+      "designated_test": {
+        "rows": 3232,
+        "correct": 2217,
+        "accuracy": 0.6859529702970297,
+        "charged_calls": 0,
+        "cost_rmb": "0"
+      }
+    },
+    "coupon": {
+      "training_rows": 8117,
+      "selected": [
+        "profile_response_pool"
+      ],
+      "course_validation": {
+        "rows": 2030,
+        "correct": 1558,
+        "accuracy": 0.767487684729064,
+        "independent_rescore": true,
+        "predictions_sha256": "9ee5804ea28d4bbb6cc4c9a5a4069c1b8ffac477fef6dbc471b6092aba8e3b29"
+      },
+      "designated_test": {
+        "rows": 2537,
+        "correct": 1996,
+        "accuracy": 0.7867560110366575,
+        "charged_calls": 0,
+        "cost_rmb": "0"
+      }
+    }
+  },
+  "public_tasks": {
+    "bank": {
+      "correct": 343,
+      "rows": 343
+    },
+    "hwu": {
+      "rows": 1076,
+      "correct": 969,
+      "macro_f1": 0.8852800178896022
+    },
+    "banking_77": {
+      "rows": 1540,
+      "correct": 1398,
+      "macro_f1": 0.9072959819840032
+    },
+    "news": {
+      "correct": 292,
+      "rows": 400,
+      "macro_f1": 0.7300343758593963,
+      "selected": [
+        "word",
+        "union"
+      ]
+    },
+    "bean": {
+      "correct": 388,
+      "rows": 420,
+      "macro_f1": 0.9240246511827871,
+      "selected": [
+        "linear"
+      ]
+    },
+    "digits": {
+      "correct": 358,
+      "rows": 360,
+      "zip_directory_and_replay_same_labels": true
+    },
+    "wine": {
+      "correct": 43,
+      "rows": 45,
+      "macro_f1": 0.9563061353573689
+    }
+  },
+  "news_development_splits": {
+    "d0": {
+      "rows": 400,
+      "correct": 277,
+      "macro_f1": 0.6930001376218566
+    },
+    "d1": {
+      "rows": 400,
+      "correct": 285,
+      "macro_f1": 0.7103950948949243
+    },
+    "d2": {
+      "rows": 400,
+      "correct": 267,
+      "macro_f1": 0.6679654825669603
+    },
+    "final": {
+      "rows": 400,
+      "correct": 292,
+      "macro_f1": 0.7300343758593963
+    }
+  },
+  "selection": {
+    "headline": {
+      "training_oof_rows": 6225,
+      "candidates": [
+        {
+          "models": [
+            "pair_hybrid"
+          ],
+          "correct": 4136
+        },
+        {
+          "models": [
+            "contrast_rank"
+          ],
+          "correct": 4122
+        },
+        {
+          "models": [
+            "pair_tfidf"
+          ],
+          "correct": 4066
+        },
+        {
+          "models": [
+            "pair_hybrid",
+            "contrast_rank"
+          ],
+          "correct": 4121
+        },
+        {
+          "models": [
+            "pair_hybrid",
+            "pair_tfidf"
+          ],
+          "correct": 4123
+        },
+        {
+          "models": [
+            "contrast_rank",
+            "pair_tfidf"
+          ],
+          "correct": 4117
+        }
+      ]
+    },
+    "coupon": {
+      "training_oof_rows": 6087,
+      "ranking": {
+        "profile_backoff": 4541,
+        "profile_response_pool": 4586
+      },
+      "training_confirmation": {
+        "rows": 2030,
+        "incumbent_correct": 1544,
+        "challenger_correct": 1557,
+        "corrected": 64,
+        "lost": 51
+      }
+    }
+  },
+  "planner": {
+    "news_and_bean_controlled_study": {
+      "model": "deepseek-flash",
+      "run_design": "Two public tasks, three development splits and one final split per task, two suggestions per split.",
+      "calls": 16,
+      "input_tokens": 13392,
+      "output_tokens": 1552,
+      "standard_rate_rmb": 0.0392,
+      "final_macro_f1": {
+        "news": 0.7351384438413091,
+        "bean": 0.9240246511827871
+      },
+      "receipts": [
+        {
+          "task": "bean",
+          "split": "d0",
+          "step": "decision-1",
+          "input": 772,
+          "output": 95,
+          "micro_yuan": 2304,
+          "action": "rbf",
+          "request_hash": "43a5e5f21c089267cb571d4bb6eb1e2e4913bed319cde73d46059998a2149988",
+          "receipt_hash": "65a5ddb17bed7e3e2a14eb967bf23a2f95f312f19f0b4b938465d80cf2b2e64c"
+        },
+        {
+          "task": "bean",
+          "split": "d0",
+          "step": "decision-2",
+          "input": 995,
+          "output": 108,
+          "micro_yuan": 2854,
+          "action": "hist",
+          "request_hash": "7d2ff0ed2ff24d0d7cee0079d38ae09bee4d7f1d4cdf8f9d54d3df6092317979",
+          "receipt_hash": "eaf86add2e4c1f6082c93dbe4df7e3261a705458ed896766ebb8423760061efe"
+        },
+        {
+          "task": "bean",
+          "split": "d1",
+          "step": "decision-1",
+          "input": 772,
+          "output": 86,
+          "micro_yuan": 2232,
+          "action": "rbf",
+          "request_hash": "dde8ac002bdf4e59c33b3509efb889e31165d6a78fde65519d253832a177bf74",
+          "receipt_hash": "f7c00702b3fe2615c139d3efc1fe7053d5672d8304ffa7607cc2429f032c60fb"
+        },
+        {
+          "task": "bean",
+          "split": "d1",
+          "step": "decision-2",
+          "input": 996,
+          "output": 98,
+          "micro_yuan": 2776,
+          "action": "hist",
+          "request_hash": "02a5203697c935b1422b70511767475ac61220c00b682fc1c239ad79b0cbacda",
+          "receipt_hash": "9fd7a1f5618624fb2136825656c718a9f6eeb35e2a7d060127e05a0dbf69a460"
+        },
+        {
+          "task": "bean",
+          "split": "d2",
+          "step": "decision-1",
+          "input": 771,
+          "output": 86,
+          "micro_yuan": 2230,
+          "action": "rbf",
+          "request_hash": "f5f8f3d436e2451dd5d21a8b41a2b978f3a12fbc1c7e70fc25f47fe38e03b3da",
+          "receipt_hash": "817da92a28e029fb8042cce2d3274f34277a64e9ebcc52747547d813304733c7"
+        },
+        {
+          "task": "bean",
+          "split": "d2",
+          "step": "decision-2",
+          "input": 994,
+          "output": 101,
+          "micro_yuan": 2796,
+          "action": "hist",
+          "request_hash": "008ed890c8d83b302ecf6b6e63437195f1a6ca7f6c7afd7272b9c34628c5ae72",
+          "receipt_hash": "2950ce9d5635e4d9ef124015a66533cfe1a81219cc713b696f0ffeb505b5e1c2"
+        },
+        {
+          "task": "bean",
+          "split": "final",
+          "step": "decision-1",
+          "input": 773,
+          "output": 86,
+          "micro_yuan": 2234,
+          "action": "rbf",
+          "request_hash": "43461e879c37e8748d54c0be16a1c4707a3facb9fdc4865cdd513c3d84ba5645",
+          "receipt_hash": "89dcd5dab83e6b94a921929c33b6b0c38684ae609284a67bac42499322650525"
+        },
+        {
+          "task": "bean",
+          "split": "final",
+          "step": "decision-2",
+          "input": 998,
+          "output": 106,
+          "micro_yuan": 2844,
+          "action": "hist",
+          "request_hash": "0444d2e4d52c7166d7c14eb56cf46b3c49939832d897e52a65074ada908bbce2",
+          "receipt_hash": "6e0b42ecaf3ebab957d7f303ec4eae9249fa7cc8b461675b2e98cc83b57d4fc6"
+        },
+        {
+          "task": "news",
+          "split": "d0",
+          "step": "decision-1",
+          "input": 710,
+          "output": 88,
+          "micro_yuan": 2124,
+          "action": "char",
+          "request_hash": "dc56950054e58283f1b4fc0df03949126b8032041fcf26e28c50541dd203e76f",
+          "receipt_hash": "61a58156eba5ffb19d0a124c6bf77d31f21eca2b308c4551b13d2a2a37551b5d"
+        },
+        {
+          "task": "news",
+          "split": "d0",
+          "step": "decision-2",
+          "input": 870,
+          "output": 109,
+          "micro_yuan": 2612,
+          "action": "union",
+          "request_hash": "e52d2a60a9021c3ef625bf20b21919c11c7479fbe94696af911db08364a746f6",
+          "receipt_hash": "1268ba95177d7fd63d3b38c22936091bea0be10925ed2e8701e1c4a645d3fac3"
+        },
+        {
+          "task": "news",
+          "split": "d1",
+          "step": "decision-1",
+          "input": 710,
+          "output": 96,
+          "micro_yuan": 2188,
+          "action": "char",
+          "request_hash": "99c46d8b7d1ae285923227db0df3fb4c507ca5c56f968f7b66c13846be5baa4e",
+          "receipt_hash": "288f37d5e37f11132494f2048d0bf49d8854b50ee1537445077d946a3416843c"
+        },
+        {
+          "task": "news",
+          "split": "d1",
+          "step": "decision-2",
+          "input": 871,
+          "output": 110,
+          "micro_yuan": 2622,
+          "action": "union",
+          "request_hash": "ab96919ca0a7ea9a6c2c6991d870810439debd9365b72480d113ceff77a2c7c3",
+          "receipt_hash": "b6647c3427616da4ec6fd2a612b228ee309705805fef510eb3941a4d36f4ffc8"
+        },
+        {
+          "task": "news",
+          "split": "d2",
+          "step": "decision-1",
+          "input": 710,
+          "output": 89,
+          "micro_yuan": 2132,
+          "action": "char",
+          "request_hash": "f2e2c04e84e7220f070f4ae18c52781441a8c45b42dce3b9dd52a7c924dc268c",
+          "receipt_hash": "e6e671fab842694398332b48cd7a89194faa75363146c2ccf034e0e01a346d09"
+        },
+        {
+          "task": "news",
+          "split": "d2",
+          "step": "decision-2",
+          "input": 869,
+          "output": 105,
+          "micro_yuan": 2578,
+          "action": "union",
+          "request_hash": "898da71503e622d9931ed8bb958f3018bd4c9cec2612e8ab5d9baf1c11c74e7f",
+          "receipt_hash": "5a7e4e345ae3e8b5ad38a4bad904581fbfe774503d714cd9aa603450b23f62c4"
+        },
+        {
+          "task": "news",
+          "split": "final",
+          "step": "decision-1",
+          "input": 710,
+          "output": 89,
+          "micro_yuan": 2132,
+          "action": "char",
+          "request_hash": "a95bc9edfd4d69aaae797914ecb65953b883e5f0c042c3c1ba9b439d1b5fa4ce",
+          "receipt_hash": "8094f4a0a0993a1c423a9120571b1389fcb2eeca9719ad4be25aef339a20db46"
+        },
+        {
+          "task": "news",
+          "split": "final",
+          "step": "decision-2",
+          "input": 871,
+          "output": 100,
+          "micro_yuan": 2542,
+          "action": "union",
+          "request_hash": "3b92fd811bb04aff3b2dcb1c9a731e2a5d98626ffcbf2e224f045186b5964428",
+          "receipt_hash": "317b1624cd9890d0d81d70f7f5271dad6dd8f82b4cc18a71152629f6be2f5d67"
+        }
+      ]
+    },
+    "wine_live": {
+      "action": "stop",
+      "training_feedback": {
+        "correct": 25,
+        "rows": 25
+      },
+      "rows": 45,
+      "correct": 43,
+      "macro_f1": 0.9563061353573689,
+      "settled_calls": 1,
+      "input_tokens": 349,
+      "output_tokens": 492,
+      "standard_rate_rmb": "0.004634"
+    }
+  },
+  "rehearsal": {
+    "core_checks": {
+      "bank-check": true,
+      "coupon-check": true,
+      "framework-check": true,
+      "headline-check": true,
+      "image-check": true,
+      "intake-check": true,
+      "integration-check": true,
+      "unseen-check": true
+    },
+    "intake": [
+      36,
+      36
+    ],
+    "metrics": {
+      "f1": {
+        "score": 0.9411764705882353,
+        "rows": 45,
+        "positive_class": "accept",
+        "matches_external_scorer": true
+      },
+      "balanced_accuracy": {
+        "score": 0.9629629629629629,
+        "rows": 45,
+        "positive_class": null,
+        "matches_external_scorer": true
+      },
+      "weighted_f1": {
+        "score": 0.9550512333965844,
+        "rows": 45,
+        "positive_class": null,
+        "matches_external_scorer": true
+      },
+      "micro_f1": {
+        "score": 0.9555555555555556,
+        "rows": 45,
+        "positive_class": null,
+        "matches_external_scorer": true
+      },
+      "macro_f1": {
+        "score": 0.9563061353573689,
+        "rows": 45,
+        "positive_class": null,
+        "matches_external_scorer": true
+      },
+      "accuracy": {
+        "score": 0.9555555555555556,
+        "rows": 45,
+        "positive_class": null,
+        "matches_external_scorer": true
+      }
+    },
+    "formal_scoring": {
+      "rows": 45,
+      "correct": 43,
+      "macro_f1": 0.9563061353573689,
+      "submission_matches": true,
+      "concurrent_exit_codes": [
+        1,
+        0
+      ],
+      "repeat_protected": true,
+      "recovered_before_and_after_rename": true,
+      "modified_lock_rejected": true,
+      "input_sha256": {
+        "test.csv": "de236a4f0d074f4f9f130d6461630678232ef360df80454b630e801bec4a65ef"
+      },
+      "predictions_sha256": "288ecc67a45b58e709e5d2390f2e6ca07cef440eed1c63857699ca71ab1baf07"
+    },
+    "real_paid_calls": 0,
+    "actual_cost_rmb": 0,
+    "course_test_access": false,
+    "budget_cap_rmb_per_evaluation_task": 20,
+    "simulated_planning": {
+      "one-call": {
+        "simulated_calls": 1,
+        "simulated_run_cost": "0.000736",
+        "completed": "completed",
+        "rows": 45,
+        "correct": 43,
+        "configured_planner_declined": false
+      },
+      "small-remaining-budget": {
+        "simulated_calls": 0,
+        "simulated_run_cost": "0",
+        "completed": "completed",
+        "rows": 45,
+        "correct": 43,
+        "configured_planner_declined": true
+      },
+      "truncated": {
+        "ledger_cost": "0.000992",
+        "charged_calls": 1,
+        "pending_reservations": 0,
+        "fallback": "local",
+        "rows": 45,
+        "correct": 43
+      },
+      "timeout": {
+        "ledger_cost": "0",
+        "charged_calls": 0,
+        "pending_reservations": 1,
+        "fallback": "local",
+        "rows": 45,
+        "correct": 43
+      }
+    }
+  },
+  "package_check": {
+    "archive_sha256": "78f91431890bccd0280fd2edc05fb80f93f90288ab50164402c18123c30087c4",
+    "frozen_source": "f0868ad99b08a6b5cf6fca14ff6de18daac2472a1b91a9266f363d56b98eff3f",
+    "manifest_entries": 1719,
+    "source_entries": 1683,
+    "model_locks": [
+      "headline",
+      "coupon"
+    ],
+    "fresh_public_wine": {
+      "rows": 45,
+      "correct": 43,
+      "replay_identical": true
+    },
+    "sha256_manifest_verified": true
+  }
+}
