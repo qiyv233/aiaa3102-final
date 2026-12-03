@@ -1,0 +1,15 @@
+{
+  "metric": "accuracy",
+  "output": "label",
+  "seed": 113,
+  "features": [
+    "headline_A",
+    "headline_B"
+  ],
+  "target": "label_pairwise",
+  "modality": "text",
+  "pairwise": true,
+  "train": "final_project_tasks/headlines_ctr_clean/train.csv",
+  "validation": "final_project_tasks/headlines_ctr_clean/val.csv",
+  "test": "final_project_tasks/headlines_ctr_clean/test.csv"
+}

@@ -1,0 +1,53 @@
+{
+  "a": {
+    "source": "Wine",
+    "metric": "macro_f1",
+    "rows": 45,
+    "holdout_score": 1.0,
+    "route": "primary",
+    "reason": "primary beat class prior",
+    "campus_calls": 0,
+    "actual_planner_trials": [],
+    "standard_rmb": 0,
+    "model_sha256": "b923fea1009a849ab82fa51a0b2274a9957ee95ea936446566f824ff0aa13db1"
+  },
+  "b": {
+    "source": "HWU64 training subset",
+    "metric": "macro_f1",
+    "rows": 100,
+    "holdout_score": 0.8813953920475659,
+    "route": "primary",
+    "reason": "primary beat class prior",
+    "campus_calls": 0,
+    "actual_planner_trials": [],
+    "standard_rmb": 0,
+    "model_sha256": "c4e4fed42da6255eb5e071d62e1e72a4086fe105f65cb583f96e0ca46972a44f"
+  },
+  "c": {
+    "source": "Digits training subset",
+    "metric": "accuracy",
+    "rows": 125,
+    "holdout_score": 0.984,
+    "route": "primary",
+    "reason": "primary beat class prior",
+    "campus_calls": 0,
+    "actual_planner_trials": [],
+    "standard_rmb": 0,
+    "model_sha256": "257508a0dfeb8cd8c6b0e7aa9dec7dd2e712edcaeb040e83dbf405ea289eb197"
+  },
+  "d": {
+    "source": "Breast Cancer Wisconsin (Diagnostic)",
+    "metric": "roc_auc",
+    "rows": 143,
+    "holdout_score": 0.9983228511530399,
+    "route": "reserve",
+    "reason": "metric needs probability scoring",
+    "campus_calls": 2,
+    "actual_planner_trials": [
+      "linear",
+      "trees"
+    ],
+    "standard_rmb": 0.0011159999999999998,
+    "model_sha256": "32086e0325c253b230582fb6f0a0c61e6ef2022d5daaabb328212c9b18a12165"
+  }
+}

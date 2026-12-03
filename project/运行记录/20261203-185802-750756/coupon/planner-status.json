@@ -1,0 +1,8 @@
+{
+  "mode": "required",
+  "state": "scored",
+  "billed_calls": 3,
+  "scored_proposals": 3,
+  "last_request_id": "chatcmpl-04cfd978-4887-49a9-90b9-b921fdbf3370",
+  "current_action": "crossed_logit"
+}

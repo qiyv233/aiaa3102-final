@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "2": {
+      "rows": 38,
+      "base": 19,
+      "forest": 16,
+      "ds": 23
+    },
+    "3": {
+      "rows": 49,
+      "base": 24,
+      "forest": 25,
+      "ds": 22
+    }
+  },
+  "review": {
+    "net_vs_baseline": 2,
+    "net_vs_forest": 4,
+    "promote": false,
+    "reason": "Confirmation folds are positive vs baseline (23>19, 22>24? no: fold 3 ds 22 < base 24), so not both positive; lower CI bound -0.386 < 0; gain 0.070 pp < 0.5 pp."
+  }
+}

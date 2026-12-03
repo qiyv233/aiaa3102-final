@@ -1,0 +1,48 @@
+{
+  "threshold_passed": false,
+  "penalty": 4.6,
+  "ranking_net": [
+    21,
+    8,
+    32
+  ],
+  "confirmation": {
+    "correct": 1553,
+    "reference": 1559,
+    "net": -6,
+    "fixed": 20,
+    "lost": 26,
+    "net_group_interval": [
+      -19.0,
+      7.0
+    ]
+  },
+  "calibration": {
+    "fitted_slope": 0.8122954227881006,
+    "deploy_slope": 0.8122954227881006,
+    "passed": true,
+    "checks": [
+      {
+        "rows": 6087,
+        "original_loss": 0.5141327190882592,
+        "adjusted_loss": 0.5104699889733263,
+        "original_brier": 0.16984617595153426,
+        "adjusted_brier": 0.16905086082217888
+      },
+      {
+        "rows": 6087,
+        "original_loss": 0.5221062548543689,
+        "adjusted_loss": 0.5160207147314156,
+        "original_brier": 0.17270815797599734,
+        "adjusted_brier": 0.17133140626729124
+      },
+      {
+        "rows": 2030,
+        "original_loss": 0.5014376309802809,
+        "adjusted_loss": 0.4993453801047747,
+        "original_brier": 0.16509896976989255,
+        "adjusted_brier": 0.16472282601619345
+      }
+    ]
+  }
+}

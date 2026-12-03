@@ -1,0 +1,14 @@
+{
+  "reply": {
+    "eligible": [],
+    "best_net": 10,
+    "interpretation": "No stream passes both gates: the best net is archive/R10 at +10, below the required minimum_net of 32, and it has only 2 positive folds (0 and 5) versus the required 3. All other streams have negative net. These are training-only empirical results; the methods references (grouped CV, calibration, text features) are methodological guidance, not evidence of gains, and no public-label accuracy is claimed.",
+    "source_id": "grouped"
+  },
+  "verified": true,
+  "source": {
+    "title": "Group-aware cross-validation",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+    "method": "Keep each group wholly in training or scoring for a fold."
+  }
+}

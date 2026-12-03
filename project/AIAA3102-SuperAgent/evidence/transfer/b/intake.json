@@ -1,0 +1,52 @@
+{
+  "status": "ready",
+  "opened": [
+    {
+      "file": "README.md",
+      "sha256": "43a8fda0739a3f1cd2425d4848676b131b084dbbcc8f130d666ef62bc24fa9fe",
+      "bytes": 92
+    },
+    {
+      "file": "train.csv",
+      "sha256": "e75e7a3a3d568e103abbe3f84932ff029bf75f9fcb4e586771a2dcd0dcdb129d",
+      "bytes": 14194
+    }
+  ],
+  "evidence": [
+    {
+      "field": "target",
+      "line": 2,
+      "text": "Target: outcome"
+    },
+    {
+      "field": "features",
+      "line": 3,
+      "text": "Features: `message`"
+    },
+    {
+      "field": "metric",
+      "line": 4,
+      "text": "Primary metric: macro F1.",
+      "mentions": [
+        "macro_f1"
+      ]
+    }
+  ],
+  "training_columns": [
+    "outcome",
+    "message"
+  ],
+  "excluded_columns": [],
+  "readme": "README.md",
+  "format": ".csv",
+  "training_shape": [
+    300,
+    2
+  ],
+  "classes": 8,
+  "metric": "macro_f1",
+  "fields": [
+    "message"
+  ],
+  "target": "outcome"
+}

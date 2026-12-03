@@ -1,0 +1,39 @@
+{
+  "required_date": "2026-10-21",
+  "model": "Qwen3-Embedding-0.6B",
+  "commercial_model_id": "ops-qwen3-embedding-0.6b",
+  "official_service_release": {
+    "date": "2025-06-26",
+    "source": "https://help.aliyun.com/en/open-search/ai-search-open-platform/new-feature-release-record"
+  },
+  "international_snapshot_before_required_date": {
+    "snapshot_utc": "2026-08-13T19:21:31Z",
+    "document_last_updated": "2026-07-13",
+    "currency": "USD",
+    "observed_rate_pairs_per_thousand_tokens_in_page_order": [[0.0007, 0.000071], [0.0009, 0.000062]],
+    "source": "https://web.archive.org/web/20260813192131/https://www.alibabacloud.com/help/en/open-search/search-platform/product-overview/billing-methods-and-billing-items"
+  },
+  "chinese_snapshot_after_required_date": {
+    "snapshot_utc": "2026-11-10T05:30:07Z",
+    "document_last_modified_epoch_ms": 1794282735000,
+    "currency": "CNY",
+    "observed_rate_pair_per_thousand_tokens": [0.005, 0.0005],
+    "source": "https://web.archive.org/web/20261110053007/https://help.aliyun.com/zh/open-search/search-platform/product-overview/billing-methods-and-billing-items"
+  },
+  "native_title_input_tokens": 835217,
+  "estimate_cny_at_upper_chinese_rate": 4.176085,
+  "exact_required_date_chinese_rate_verified": false,
+  "followup_2026_12_03": {
+    "official_cny_english_document": "https://help.aliyun.com/en/open-search/search-platform/product-overview/billing-methods-and-billing-items",
+    "live_shanghai_rate_cny_per_thousand_tokens": [0.005, 0.0005],
+    "nearest_capture_query_date": "20261021",
+    "queried_aliases": {
+      "help.aliyun.com/zh/open-search/search-platform/product-overview/billing-methods-and-billing-items": "20261110053007",
+      "help.aliyun.com/en/open-search/search-platform/product-overview/billing-methods-and-billing-items": null,
+      "help.aliyun.com/zh/open-search/ai-search-open-platform/billing-methods-and-billing-items": null,
+      "help.aliyun.com/en/open-search/ai-search-open-platform/billing-methods-and-billing-items": null
+    },
+    "conclusion": "Live Shanghai pricing corroborates the later November CNY snapshot. These archive lookups supplied no dated CNY evidence for October 21."
+  },
+  "status": "Paid API availability before the course deadline is documented. The November RMB rate provides an estimate; the archived USD and RMB schedules do not establish the exact mainland RMB rate on October 21."
+}

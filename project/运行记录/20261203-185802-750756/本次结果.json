@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "training_package_sha256": "c0284bcc175731eed172a43f341c0897c7f400203b28b01132dec452cc920f1e",
+  "course_test_scored": false,
+  "results": {
+    "headline": {
+      "rows": 940,
+      "correct": 714,
+      "accuracy": 0.7595744680851064,
+      "frozen_correct": 714,
+      "identical_labels": 940,
+      "scored_proposals": 3,
+      "campus_receipts": 3,
+      "campus_rmb_peak": "0.002046",
+      "total_rmb_estimate": "4.178131"
+    },
+    "coupon": {
+      "rows": 2030,
+      "correct": 1558,
+      "accuracy": 0.767487684729064,
+      "frozen_correct": 1558,
+      "identical_labels": 2030,
+      "scored_proposals": 3,
+      "campus_receipts": 3,
+      "campus_rmb_peak": "0.001878",
+      "total_rmb_estimate": "0.001878"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "pair",
+  "metric": "accuracy",
+  "classes": 2,
+  "training_rows": 8301,
+  "ranking_rows": 6225,
+  "primary_score": 0.7296385542168675,
+  "prior_score": 0.5029718875502008,
+  "reason": "primary beat class prior"
+}

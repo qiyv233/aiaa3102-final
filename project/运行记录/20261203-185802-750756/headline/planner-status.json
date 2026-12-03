@@ -1,0 +1,9 @@
+{
+  "mode": "required",
+  "state": "scored",
+  "billed_calls": 3,
+  "scored_proposals": 3,
+  "encoder_scored_rows": 6225,
+  "last_request_id": "chatcmpl-8a09e30e-f6db-485a-941c-61bfb83f96f5",
+  "current_action": "edit_odds"
+}

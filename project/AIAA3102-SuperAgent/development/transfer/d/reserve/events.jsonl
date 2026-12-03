@@ -1,0 +1,2 @@
+{"action": "linear", "origin": "campus DeepSeek", "reason": "A linear model provides calibrated probability scores suitable for ROC AUC on this moderate-dimensional table dataset.", "score": 0.9876470588235294}
+{"action": "trees", "origin": "campus DeepSeek", "reason": "Linear already scored high, so try a nonlinear tree ensemble to improve probability-based ROC AUC.", "score": 0.9843697478991597}

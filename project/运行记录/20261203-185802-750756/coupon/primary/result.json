@@ -1,0 +1,28 @@
+{
+  "version": "3ef153ba9806a03c91db90cbf4d76b511db55bea7941a2ec3f812f23ff1f2e57",
+  "selected": [
+    "profile_response_pool"
+  ],
+  "stage": "full_refit",
+  "train_rows": 8117,
+  "model_sha256": "2942942ce7c9fef380e7b3efb3363649bc9aa9b72502ffdf98532cfee25b9062",
+  "planner": "local",
+  "planner_decisions": 3,
+  "parent_model_sha256": null,
+  "new_pilots": [
+    "profile_response_pool",
+    "trees",
+    "onehot_boost"
+  ],
+  "run_status": "completed",
+  "charged_calls": 0,
+  "pending_reservations": [],
+  "recorded_cost_rmb": "0",
+  "proposed": [
+    "profile_response_pool"
+  ],
+  "metric": "accuracy",
+  "decision_threshold": null,
+  "challenger_lock_sha256": "74e0482c5110ec362bec68e5f03d4fc44520eda9e95f099a6dbcd72687de4f71",
+  "contract_sha256": "d8dbce2350c0b95e0136550f67c7a48b951daadfbe9a24bb8f36080547837c89"
+}

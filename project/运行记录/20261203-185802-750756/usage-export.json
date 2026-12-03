@@ -1,0 +1,90 @@
+[
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "local-qwen-f45ab562f1e5405dbc484f068d80f465-0966861469ca4949ba6a21adabc16943",
+    "state": "settled",
+    "prompt_tokens": 274342,
+    "completion_tokens": 0,
+    "amount": "1.37171"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "local-qwen-f45ab562f1e5405dbc484f068d80f465-3a2d00e3d6b342d8943f1bb5c181d7fb",
+    "state": "settled",
+    "prompt_tokens": 139904,
+    "completion_tokens": 0,
+    "amount": "0.69952"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "local-qwen-f45ab562f1e5405dbc484f068d80f465-edc3ced190024cf4b8fc37d867dceae1",
+    "state": "settled",
+    "prompt_tokens": 139894,
+    "completion_tokens": 0,
+    "amount": "0.69947"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "local-qwen-f45ab562f1e5405dbc484f068d80f465-5f36425a4fb64982abf4dc3ca8cf74ed",
+    "state": "settled",
+    "prompt_tokens": 187161,
+    "completion_tokens": 0,
+    "amount": "0.935805"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "chatcmpl-e3651043-582e-4c77-8972-0e15c4633671",
+    "state": "settled",
+    "prompt_tokens": 165,
+    "completion_tokens": 43,
+    "amount": "0.000674"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "chatcmpl-2572a5d5-3f02-4575-a5d5-6f02c6ed0b4f",
+    "state": "settled",
+    "prompt_tokens": 181,
+    "completion_tokens": 38,
+    "amount": "0.000666"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "chatcmpl-8a09e30e-f6db-485a-941c-61bfb83f96f5",
+    "state": "settled",
+    "prompt_tokens": 197,
+    "completion_tokens": 39,
+    "amount": "0.000706"
+  },
+  {
+    "task": "abd27e72fd8df1e5ddbe8843a7139d6d5190414acb1a861e886df91394c88ff7",
+    "request_id": "chatcmpl-c83808d0-6107-4a10-830e-03208952f5c5",
+    "state": "settled",
+    "prompt_tokens": 159,
+    "completion_tokens": 33,
+    "amount": "0.000582"
+  },
+  {
+    "task": "abd27e72fd8df1e5ddbe8843a7139d6d5190414acb1a861e886df91394c88ff7",
+    "request_id": "chatcmpl-22359cb7-93d8-4bea-bea4-a8903bfb7e9d",
+    "state": "settled",
+    "prompt_tokens": 174,
+    "completion_tokens": 37,
+    "amount": "0.000644"
+  },
+  {
+    "task": "abd27e72fd8df1e5ddbe8843a7139d6d5190414acb1a861e886df91394c88ff7",
+    "request_id": "chatcmpl-04cfd978-4887-49a9-90b9-b921fdbf3370",
+    "state": "settled",
+    "prompt_tokens": 190,
+    "completion_tokens": 34,
+    "amount": "0.000652"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "request_id": "local-qwen-f45ab562f1e5405dbc484f068d80f465-cb31cc5e46c145b6b549a4901c49d2d1",
+    "state": "settled",
+    "prompt_tokens": 93916,
+    "completion_tokens": 0,
+    "amount": "0.46958"
+  }
+]

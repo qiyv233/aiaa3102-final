@@ -1,0 +1,6 @@
+{
+  "model": "calibrated.joblib",
+  "sha256": "743c788ca575bbe82d6e972714f7236282f773926f6e6a628c8ec82b5ee5d5b6",
+  "route": "primary",
+  "reason": "primary beat class prior; preserved existing checkpoint"
+}

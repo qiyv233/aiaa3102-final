@@ -1,0 +1,29 @@
+{
+  "stages": {
+    "pilot": {
+      "n": 96,
+      "base": 51,
+      "ds": 51,
+      "fixed": 24,
+      "harmed": 24,
+      "net": 0,
+      "by_fold": {
+        "0": -6,
+        "1": 6
+      },
+      "paired_ci95": [
+        -0.13541666666666666,
+        0.1368421052631579
+      ],
+      "groups": 95,
+      "eligible_coverage": 0.18613438475439462,
+      "estimated_task_gain_pp": 0.0
+    }
+  },
+  "qualifies": false,
+  "requests": 6,
+  "input_tokens": 4864,
+  "output_tokens": 66,
+  "standard_peak_rmb": "0.010256",
+  "public_or_test_access": false
+}

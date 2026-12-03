@@ -1,0 +1,10 @@
+{
+  "kind": "image",
+  "metric": "accuracy",
+  "classes": 10,
+  "training_rows": 375,
+  "ranking_rows": 281,
+  "primary_score": 0.9644128113879004,
+  "prior_score": 0.099644128113879,
+  "reason": "primary beat class prior"
+}

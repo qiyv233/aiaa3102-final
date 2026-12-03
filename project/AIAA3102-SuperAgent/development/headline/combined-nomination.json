@@ -1,0 +1,142 @@
+{
+  "candidates": [
+    {
+      "id": "R10",
+      "config": {
+        "weight": 0.4,
+        "family": "kernel",
+        "style": 1.9,
+        "view": "edit",
+        "analyzer": "both",
+        "word_max": 2,
+        "char_max": 5,
+        "C": 6.0,
+        "gamma": 0.28
+      },
+      "net": 10,
+      "fold_net": [
+        -2,
+        0,
+        5,
+        7
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "R4",
+      "config": {
+        "weight": 0.45,
+        "family": "kernel",
+        "style": 2.5,
+        "view": "edit",
+        "analyzer": "both",
+        "word_max": 3,
+        "char_max": 4,
+        "C": 2.0,
+        "gamma": 0.08
+      },
+      "net": -4,
+      "fold_net": [
+        -1,
+        -4,
+        -4,
+        5
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "warm-R4",
+      "config": {
+        "weight": 0.35,
+        "family": "kernel",
+        "C": 1.0,
+        "style": 1.0,
+        "view": "edit",
+        "analyzer": "both",
+        "word_max": 3,
+        "char_max": 3,
+        "gamma": 0.05
+      },
+      "net": -16,
+      "fold_net": [
+        -4,
+        -2,
+        -9,
+        -1
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "R8",
+      "net": -23,
+      "fold_net": [
+        -6,
+        2,
+        -17,
+        -2
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.35,
+        "family": "kernel",
+        "style": 1.0,
+        "view": "full",
+        "analyzer": "word",
+        "word_max": 2,
+        "char_max": 5,
+        "C": 1.0,
+        "gamma": 0.05
+      }
+    },
+    {
+      "id": "R11",
+      "net": -13,
+      "fold_net": [
+        -3,
+        -1,
+        -7,
+        -2
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.3,
+        "family": "kernel",
+        "style": 1.5,
+        "view": "edges",
+        "analyzer": "word",
+        "word_max": 2,
+        "char_max": 5,
+        "C": 1.0,
+        "gamma": 0.06
+      }
+    },
+    {
+      "id": "R10",
+      "net": -3,
+      "fold_net": [
+        -8,
+        3,
+        2,
+        0
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.25,
+        "family": "kernel",
+        "style": 2.5,
+        "view": "edit",
+        "analyzer": "char",
+        "word_max": 2,
+        "char_max": 6,
+        "C": 0.8,
+        "gamma": 0.03
+      }
+    }
+  ],
+  "minimum_net": 32,
+  "minimum_positive_folds": 3,
+  "nominee": null
+}
