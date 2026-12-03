@@ -1,0 +1,20 @@
+{
+  "target": "label_pairwise",
+  "metric": "accuracy",
+  "grouping": "shared_text_components",
+  "priority": [
+    "logit",
+    "margin",
+    "kernel",
+    "neighbors"
+  ],
+  "rationale": "Pairwise headline comparison with two text columns and a binary label; shared_text_components grouping keeps the same headline text from leaking across train/validation folds. Logit is the cheapest, most interpretable baseline for sparse text features and should be tried first; margin and kernel are complementary error profiles if logit underfits or shows systematic margin errors; neighbors is last because it is expensive and prone to overfit on 8.3k rows with high-dimensional text.",
+  "rejection_evidence": "No sample records supplied, so no empirical rejection evidence yet; neighbors deprioritized due to cost/overfit risk on text, kernel deprioritized as heavier than logit without demonstrated need.",
+  "workflows": [
+    "retrieve",
+    "diagnose",
+    "modify_features",
+    "tune",
+    "verify"
+  ]
+}

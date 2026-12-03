@@ -1,0 +1,110 @@
+{
+  "status": "unsupported_training_metric",
+  "opened": [
+    {
+      "file": "README.md",
+      "sha256": "75f64374a3bed1a59f7581c888382f22002fe6686f6bd130125537b94b16f76b",
+      "bytes": 280
+    },
+    {
+      "file": "train.csv",
+      "sha256": "82b67471e6d022115873d7315cf8bd4a6db0344dbe7a3f7d29336b53a8abf7be",
+      "bytes": 91055
+    }
+  ],
+  "evidence": [
+    {
+      "field": "target",
+      "line": 2,
+      "text": "Target: outcome"
+    },
+    {
+      "field": "features",
+      "line": 3,
+      "text": "Features: `f0`, `f1`, `f2`, `f3`, `f4`, `f5`, `f6`, `f7`, `f8`, `f9`, `f10`, `f11`, `f12`, `f13`, `f14`, `f15`, `f16`, `f17`, `f18`, `f19`, `f20`, `f21`, `f22`, `f23`, `f24`, `f25`, `f26`, `f27`, `f28`, `f29`"
+    },
+    {
+      "field": "metric",
+      "line": 4,
+      "text": "Primary metric: ROC AUC.",
+      "mentions": [
+        "roc_auc"
+      ]
+    }
+  ],
+  "training_columns": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f23",
+    "f24",
+    "f25",
+    "f26",
+    "f27",
+    "f28",
+    "f29",
+    "outcome"
+  ],
+  "excluded_columns": [],
+  "readme": "README.md",
+  "format": ".csv",
+  "training_shape": [
+    426,
+    31
+  ],
+  "classes": 2,
+  "metric": "roc_auc",
+  "fields": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f23",
+    "f24",
+    "f25",
+    "f26",
+    "f27",
+    "f28",
+    "f29"
+  ],
+  "target": "outcome"
+}

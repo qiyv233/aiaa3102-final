@@ -1,0 +1,26 @@
+{
+  "headline": {
+    "rows": 940,
+    "matching_labels": 940,
+    "max_probability_difference": 3.3306690738754696e-16,
+    "distributed_model_sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+    "recreated_model_sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+    "identical_recreated_bytes": true,
+    "recreated_max_probability_difference": 0.0
+  },
+  "coupon": {
+    "rows": 2030,
+    "matching_labels": 2030,
+    "max_probability_difference": 0.0,
+    "distributed_model_sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+    "recreated_model_sha256": "bf4dde2479986833d7dc7d83fb3c0ef9cb411e98ee20aeb8ee9b802e009f202e",
+    "identical_recreated_bytes": false,
+    "recreated_max_probability_difference": 0.0
+  },
+  "isolated_encoder_replay": {
+    "input_tokens": 93916,
+    "output_tokens": 0,
+    "development_rmb": "0.46958",
+    "calls": 1
+  }
+}

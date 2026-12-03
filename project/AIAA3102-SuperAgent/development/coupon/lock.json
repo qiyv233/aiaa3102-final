@@ -1,0 +1,11 @@
+{
+  "winner": "profile_response_pool",
+  "sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+  "anchor_sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+  "matches_measured_anchor": true,
+  "final_confirmation": null,
+  "live_rounds": 12,
+  "live_calls": 14,
+  "live_standard_peak_rmb": "0.129968",
+  "combined_minimum_net": 31
+}

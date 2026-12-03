@@ -1,0 +1,9 @@
+{
+  "model": "model.joblib",
+  "sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+  "source_version": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+  "names": [
+    "pair_qwen_hidden"
+  ],
+  "slope": 1.3243431543728608
+}

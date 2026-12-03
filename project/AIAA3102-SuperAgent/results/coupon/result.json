@@ -1,0 +1,35 @@
+{
+  "version": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+  "selected": [
+    "profile_response_pool"
+  ],
+  "stage": "full_refit",
+  "train_rows": 8117,
+  "model_sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+  "planner": "local",
+  "planner_decisions": 3,
+  "parent_model_sha256": null,
+  "new_pilots": [
+    "profile_response_pool",
+    "trees",
+    "onehot_boost"
+  ],
+  "run_status": "completed",
+  "charged_calls": 0,
+  "pending_reservations": [],
+  "recorded_cost_rmb": "0",
+  "proposed": [
+    "profile_response_pool"
+  ],
+  "metric": "accuracy",
+  "decision_threshold": null,
+  "challenger_lock_sha256": "74e0482c5110ec362bec68e5f03d4fc44520eda9e95f099a6dbcd72687de4f71",
+  "contract_sha256": "3567a5dc259dc637ec0f0b5373fb24c699f40cb90c49fd906ee65a07624889c6",
+  "uncalibrated_model_sha256": "a136f841544cb22a96748a0f1b3b8e230e9a6e89e1967cc8a9285c36f86c5c05",
+  "locked_confidence_slope": 0.8122954227881006,
+  "validation_metric": "accuracy",
+  "validation_score": 0.767487684729064,
+  "validation_correct": 1558,
+  "validation_rows": 2030,
+  "validation_accuracy": 0.767487684729064
+}

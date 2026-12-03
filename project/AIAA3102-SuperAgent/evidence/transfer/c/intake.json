@@ -1,0 +1,52 @@
+{
+  "status": "ready",
+  "opened": [
+    {
+      "file": "README.md",
+      "sha256": "76df4bb6a1a70daad5beccdd3d3b64f336753fae4813286484c6df88b15ee514",
+      "bytes": 92
+    },
+    {
+      "file": "train.csv",
+      "sha256": "10f28edbf3d4243b43d37166447cc577988ec049baef5b880feedb723ac3b03b",
+      "bytes": 6914
+    }
+  ],
+  "evidence": [
+    {
+      "field": "target",
+      "line": 2,
+      "text": "Target: outcome"
+    },
+    {
+      "field": "features",
+      "line": 3,
+      "text": "Features: `picture`"
+    },
+    {
+      "field": "metric",
+      "line": 4,
+      "text": "Primary metric: accuracy.",
+      "mentions": [
+        "accuracy"
+      ]
+    }
+  ],
+  "training_columns": [
+    "picture",
+    "outcome"
+  ],
+  "excluded_columns": [],
+  "readme": "README.md",
+  "format": ".csv",
+  "training_shape": [
+    375,
+    2
+  ],
+  "classes": 10,
+  "metric": "accuracy",
+  "fields": [
+    "picture"
+  ],
+  "target": "outcome"
+}

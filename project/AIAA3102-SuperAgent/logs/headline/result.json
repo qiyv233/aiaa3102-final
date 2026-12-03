@@ -1,0 +1,28 @@
+{
+  "version": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+  "selected": [
+    "pair_qwen_hidden"
+  ],
+  "stage": "full_refit",
+  "train_rows": 8301,
+  "model_sha256": "d659105231f90360d15dc4c4fcefbef5708f78b85fa8df869962838ea7f8eec3",
+  "planner": "local",
+  "planner_decisions": 3,
+  "parent_model_sha256": null,
+  "new_pilots": [
+    "contrast_rank",
+    "pair_qwen_hidden",
+    "pair_tfidf"
+  ],
+  "run_status": "completed",
+  "charged_calls": 4,
+  "pending_reservations": [],
+  "recorded_cost_rmb": "3.706505",
+  "proposed": [
+    "pair_qwen_hidden"
+  ],
+  "metric": "accuracy",
+  "decision_threshold": null,
+  "challenger_lock_sha256": "41046ad84273593627bc65ee6fc7ecc59000672d0cb7311c668fa979c2b1bffa",
+  "contract_sha256": "e2a0084d099e991633ffe9d6fd23b84ba0ddcb90a85a4e9ad9c85e498e70a138"
+}

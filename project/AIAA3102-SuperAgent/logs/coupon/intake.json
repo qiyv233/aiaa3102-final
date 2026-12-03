@@ -1,0 +1,99 @@
+{
+  "status": "ready",
+  "opened": [
+    {
+      "file": "final_project_tasks/in_vehicle_coupon_recommendation/Readme.md",
+      "sha256": "289f7684d1d8170dccbb7e64e6b196c6881b1c6b982a939c1e0475f8486c6493",
+      "bytes": 1092
+    },
+    {
+      "file": "final_project_tasks/in_vehicle_coupon_recommendation/C_train.npy",
+      "sha256": "abd27e72fd8df1e5ddbe8843a7139d6d5190414acb1a861e886df91394c88ff7",
+      "bytes": 352441
+    },
+    {
+      "file": "final_project_tasks/in_vehicle_coupon_recommendation/y_train.npy",
+      "sha256": "d5979f4acf17fef499e0380d7bea415f254690bad469320e47b5d4edcf76c503",
+      "bytes": 65064
+    }
+  ],
+  "evidence": [
+    {
+      "field": "features",
+      "line": 3,
+      "text": "The columns in each `C_*.npy` file, from left to right, are `temperature`, `time`, `coupon`, `expiration`, `gender`, `age`, `maritalStatus`, `has_children`, `education`, `occupation`, `income`, `Bar`, `CoffeeHouse`, `CarryAway`, `RestaurantLessThan20`, `Restaurant20To50`, `toCoupon_GEQ5min`, `toCoupon_GEQ15min`, `toCoupon_GEQ25min`, `direction_same`, `direction_opp`."
+    },
+    {
+      "field": "target",
+      "source": "y_train.npy",
+      "value": "label",
+      "meaning": "external label array; name is internal"
+    },
+    {
+      "field": "metric",
+      "line": 1,
+      "text": "Use the test set only for final evaluation and report test accuracy.",
+      "mentions": [
+        "accuracy"
+      ]
+    }
+  ],
+  "object_features": "trusted by caller for training; intake inspected header only",
+  "training_columns": [
+    "temperature",
+    "time",
+    "coupon",
+    "expiration",
+    "gender",
+    "age",
+    "maritalStatus",
+    "has_children",
+    "education",
+    "occupation",
+    "income",
+    "Bar",
+    "CoffeeHouse",
+    "CarryAway",
+    "RestaurantLessThan20",
+    "Restaurant20To50",
+    "toCoupon_GEQ5min",
+    "toCoupon_GEQ15min",
+    "toCoupon_GEQ25min",
+    "direction_same",
+    "direction_opp"
+  ],
+  "feature_dtype": "object",
+  "label_dtype": "int64",
+  "readme": "final_project_tasks/in_vehicle_coupon_recommendation/Readme.md",
+  "format": ".npy",
+  "training_shape": [
+    8117,
+    21
+  ],
+  "classes": 2,
+  "metric": "accuracy",
+  "fields": [
+    "temperature",
+    "time",
+    "coupon",
+    "expiration",
+    "gender",
+    "age",
+    "maritalStatus",
+    "has_children",
+    "education",
+    "occupation",
+    "income",
+    "Bar",
+    "CoffeeHouse",
+    "CarryAway",
+    "RestaurantLessThan20",
+    "Restaurant20To50",
+    "toCoupon_GEQ5min",
+    "toCoupon_GEQ15min",
+    "toCoupon_GEQ25min",
+    "direction_same",
+    "direction_opp"
+  ],
+  "target": "label"
+}

@@ -1,0 +1,9 @@
+{
+  "model": "model.joblib",
+  "sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+  "source_version": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+  "names": [
+    "profile_response_pool"
+  ],
+  "slope": 0.8122954227881006
+}

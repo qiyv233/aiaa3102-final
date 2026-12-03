@@ -1,0 +1,21 @@
+{
+  "target": "label",
+  "metric": "accuracy",
+  "grouping": "identical_feature_rows",
+  "priority": [
+    "logit",
+    "hist",
+    "forest",
+    "boost",
+    "tabm"
+  ],
+  "rationale": "Binary classification with 8117 rows and mixed numeric/categorical features; logistic regression is a cheap, interpretable baseline likely to generalize, while hist/forest/boost can capture nonlinearities and interactions if the baseline underfits. TabM is lower priority given no evidence it is needed. Identical feature rows grouping is appropriate because many columns are categorical and repeated profiles are likely, so leakage across splits must be controlled.",
+  "rejection_evidence": "No sample records or prior scores supplied; cannot justify skipping the cheap logit baseline or jumping directly to complex ensembles. Shared text components are not indicated by the schema, so that grouping is rejected.",
+  "workflows": [
+    "retrieve",
+    "diagnose",
+    "modify_features",
+    "tune",
+    "verify"
+  ]
+}

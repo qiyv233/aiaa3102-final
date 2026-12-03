@@ -1,0 +1,6 @@
+{
+  "model": "primary/model.joblib",
+  "sha256": "257508a0dfeb8cd8c6b0e7aa9dec7dd2e712edcaeb040e83dbf405ea289eb197",
+  "route": "primary",
+  "reason": "primary beat class prior"
+}

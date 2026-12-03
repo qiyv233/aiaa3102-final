@@ -1,0 +1,54 @@
+{
+  "status": "ready",
+  "opened": [
+    {
+      "file": "final_project_tasks/headlines_ctr_clean/README.md",
+      "sha256": "020196bc21301804050b7542fa0a6371510ae87a10d16b30d71fbc2eef183c82",
+      "bytes": 492
+    },
+    {
+      "file": "final_project_tasks/headlines_ctr_clean/train.csv",
+      "sha256": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+      "bytes": 1398025
+    }
+  ],
+  "evidence": [
+    {
+      "field": "features",
+      "line": 1,
+      "text": "Use `headline_A` and `headline_B` as input."
+    },
+    {
+      "field": "target",
+      "line": 1,
+      "text": "The target `label_pairwise` is `1` if A had the higher rate and `0` if B did."
+    },
+    {
+      "field": "metric",
+      "line": 3,
+      "text": "Use the labeled `test.csv` (3,232 pairs) only for final evaluation and report test accuracy.",
+      "mentions": [
+        "accuracy"
+      ]
+    }
+  ],
+  "training_columns": [
+    "headline_A",
+    "headline_B",
+    "label_pairwise"
+  ],
+  "excluded_columns": [],
+  "readme": "final_project_tasks/headlines_ctr_clean/README.md",
+  "format": ".csv",
+  "training_shape": [
+    8301,
+    3
+  ],
+  "classes": 2,
+  "metric": "accuracy",
+  "fields": [
+    "headline_A",
+    "headline_B"
+  ],
+  "target": "label_pairwise"
+}

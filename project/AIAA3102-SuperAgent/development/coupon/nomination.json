@@ -1,0 +1,36 @@
+{
+  "stop_reason": "maximum 12 generated trials",
+  "ranking": [
+    {
+      "id": "R8",
+      "net": 11,
+      "fold_net": [
+        4,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "R11",
+      "net": 2,
+      "fold_net": [
+        5,
+        0,
+        -2,
+        -1
+      ]
+    },
+    {
+      "id": "R12",
+      "net": 4,
+      "fold_net": [
+        2,
+        -3,
+        6,
+        -1
+      ]
+    }
+  ],
+  "nominee": null
+}

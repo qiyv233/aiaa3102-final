@@ -1,0 +1,11 @@
+{
+  "winner": "pair_qwen_hidden",
+  "sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+  "anchor_sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+  "matches_measured_anchor": true,
+  "final_confirmation": null,
+  "live_rounds": 12,
+  "live_calls": 18,
+  "live_standard_peak_rmb": "0.142000",
+  "combined_minimum_net": 32
+}

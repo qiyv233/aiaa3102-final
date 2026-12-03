@@ -1,0 +1,123 @@
+{
+  "weights": [
+    0.6,
+    0.6
+  ],
+  "proposed": [
+    0.6075,
+    0.5975
+  ],
+  "weight_passed": false,
+  "search": [
+    {
+      "stage": 0,
+      "step": 0.025,
+      "selected": [
+        0.6,
+        0.6
+      ],
+      "correct": 4543
+    },
+    {
+      "stage": 0,
+      "step": 0.01,
+      "selected": [
+        0.61,
+        0.6
+      ],
+      "correct": 4544
+    },
+    {
+      "stage": 0,
+      "step": 0.0025,
+      "selected": [
+        0.6075,
+        0.6
+      ],
+      "correct": 4544
+    },
+    {
+      "stage": 1,
+      "step": 0.025,
+      "selected": [
+        0.6075,
+        0.6
+      ],
+      "correct": 4544
+    },
+    {
+      "stage": 1,
+      "step": 0.01,
+      "selected": [
+        0.6075,
+        0.6
+      ],
+      "correct": 4544
+    },
+    {
+      "stage": 1,
+      "step": 0.0025,
+      "selected": [
+        0.6075,
+        0.5975
+      ],
+      "correct": 4545
+    }
+  ],
+  "ranking": [
+    {
+      "correct": 4545,
+      "reference": 4543,
+      "net": 2,
+      "fixed": 5,
+      "lost": 3,
+      "net_group_interval": [
+        -3.0249999999999915,
+        8.0
+      ]
+    },
+    {
+      "correct": 4546,
+      "reference": 4546,
+      "net": 0,
+      "fixed": 2,
+      "lost": 2,
+      "net_group_interval": [
+        -4.0,
+        4.0
+      ]
+    }
+  ],
+  "confirmation": {
+    "correct": 1047,
+    "reference": 1047,
+    "net": 0,
+    "fixed": 0,
+    "lost": 0,
+    "net_group_interval": [
+      0.0,
+      0.0
+    ]
+  },
+  "calibration": {
+    "fitted_slope": 1.3243431543728608,
+    "deploy_slope": 1.3243431543728608,
+    "passed": true,
+    "checks": [
+      {
+        "rows": 6225,
+        "original_loss": 0.537695659949045,
+        "adjusted_loss": 0.5302725221868607,
+        "original_brier": 0.18051436937579754,
+        "adjusted_brier": 0.17819829003808502
+      },
+      {
+        "rows": 1407,
+        "original_loss": 0.510093196493991,
+        "adjusted_loss": 0.4960015396338791,
+        "original_brier": 0.1694643952609253,
+        "adjusted_brier": 0.1655421896422273
+      }
+    ]
+  }
+}

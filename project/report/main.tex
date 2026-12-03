@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=20mm,bottom=20mm,left=23mm,right=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{173B43}\definecolor{accent}{HTML}{9D431F}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.26}
+\newcommand{\kicker}[1]{{\sffamily\small\bfseries\color{accent}#1\par}}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\sffamily\bfseries\Large\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{ink}#1\par}}
+\newcommand{\captionline}[1]{\par\vspace{3pt}{\sffamily\bfseries\small\color{accent}#1\par}}
+\newcommand{\nextpage}[2]{\newpage\kicker{AIAA 3102 \hfill CLASSIFICATION SUPERAGENT}\heading{#1}\textit{#2}\par}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\kicker{AIAA 3102 \hfill FINAL PROJECT REPORT}
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Learning to choose a classifier\par}
+{\large A shared agent for headline clicks and coupon acceptance\par}
+{\small Group X \enspace $\cdot$ \enspace Members A, B, C\par}
+\sub{Abstract}
+One training program reads the task description, compares models on grouped training folds, and checks its choice on a reserved partition before refitting. For paired headlines, adding frozen Qwen representations to lexical features raised public validation accuracy from 68.51\% to 75.96\%. For coupon acceptance, a response ensemble improved on its profile baseline in training and reproduced the frozen ensemble's public score of 76.75\%. A campus DeepSeek planner directed three scored trials per task in a parallel search. The primary models retained their lead. Repeating training from the course files reproduced all 2,970 frozen public predictions.
+\heading{1\quad Tasks and evaluation design}
+Each headline example contains two alternatives for the same story. The target identifies the one with the higher observed click-through rate. Each coupon example describes an offer, a trip and a respondent. Its target records whether the respondent would accept. The course scores both tasks by accuracy. The agent interprets the README and training schema to identify inputs, target and metric. The same entry point handles both tasks.
+\captionline{Table 1. How the course records were used}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Task & Training total & Four-fold screening & Reserved & Public validation\\\midrule
+Headlines (pairs) & 8,301 & 6,225 & 2,076 & 940\\
+Coupons (responses) & 8,117 & 6,087 & 2,030 & 2,030\\\bottomrule
+\end{tabular*}\end{center}
+Pairs connected by a shared headline stay in one group, including indirect connections. Identical coupon feature rows stay together. This protects against learning from an exact repeat. The coupon data do not identify individuals reliably. The two 2,030-row coupon sets in Table 1 come from different files and serve different purposes.
+\sub{What happens before a score is reported}
+The training directory contains only the README and training files. Each candidate makes out-of-fold predictions on the same screening rows. The primary selection protocol requires a gain of at least 0.5 percentage points and wins on at least three of four folds. Qualifying candidates then face the reserved partition. After selection, the winner is refitted and locked. A separate prediction step loads that model and exports labels before scoring the released validation data. The designated course tests stayed sealed throughout this run.
+\nextpage{2\quad What the agent learned from training}{Two different feature designs won under the same comparison protocol.}
+\sub{Headlines: compare wording and meaning}
+The baseline learns from word and character differences and stylistic features. A frozen Qwen3-Embedding-0.6B encoder adds contextual representations of each headline. Supervised training uses the observed click labels to learn which within-pair differences predict the winner. The selected predictor combines the lexical/style component (16\%), a lexical and final-layer Qwen component (24\%), and a component using mean-pooled layer-14 features (60\%). The encoder weights stay fixed.
+\captionline{Table 2. Paired model comparisons on training rows}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Task & Stage & Rows & Baseline correct & Selected correct & Net\\\midrule
+Headline & Four folds & 6,225 & 4,136 & 4,542 & $+406$\\
+ & Confirmation & 2,076 & 1,396 & 1,517 & $+121$\\\addlinespace
+Coupon & Four folds & 6,087 & 4,541 & 4,584 & $+43$\\
+ & Confirmation & 2,030 & 1,544 & 1,559 & $+15$\\\bottomrule
+\end{tabular*}\end{center}
+The headline gains by fold were 115, 91, 91 and 109 pairs. On reserved pairs the new predictor corrected 292 baseline errors and lost 171 previous successes. Its net gain was 5.83 percentage points on that partition. The four gains make it harder to attribute the result to a single fortunate fold.
+\sub{Coupons: combine distinct estimates of acceptance}
+The profile model estimates acceptance from similar training responses and backs off to broader profiles when examples are sparse. The selected ensemble gives it half the weight. Logistic regression, categorical boosting and a latent-factor model each receive one sixth. Pooling the four probability estimates gained 19, 2, 18 and 4 responses across the screening folds. On confirmation it corrected 64 responses and introduced 49 errors, a net gain of 0.74 points. The paired counts show why the benefit is smaller here than on headlines.
+\sub{What DeepSeek actually decided}
+In a separate search, campus DeepSeek Flash received training summaries, candidate settings and trial scores. It chose the next candidate from the supported model families. The agent fitted each proposal locally and scored it across four folds. The headline trials were pair hybrid (66.44\%), pair TF--IDF (65.32\%) and edit odds (64.96\%). The coupon trials were CatBoost (72.96\%), TabM (72.25\%) and crossed logistic regression (71.97\%). All six produced scored outputs and individual receipts. The primary winners scored 72.96\% and 75.31\% on their respective screening rows and retained their place. DeepSeek directed the experiments. The measured scores determined which models were deployed.
+\nextpage{3\quad Public validation and error analysis}{All metrics on this page describe the same locked predictions.}
+\captionline{Table 3. Performance on released validation data}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Task & Correct / total & Accuracy (95\% interval) & Macro F1 & ROC AUC\\\midrule
+Headline & 714 / 940 & 75.96\% (73.21--78.63) & 0.7593 & 0.8434\\
+Coupon & 1,558 / 2,030 & 76.75\% (74.91--78.60) & 0.7592 & 0.8481\\\bottomrule
+\end{tabular*}\end{center}
+On the same 940 public pairs, the earlier lexical reference predicted 644 correctly. The selected headline model corrected 130 of its mistakes and lost 60 of its successes. The net change was 70 pairs, or 7.45 percentage points (paired 95\% interval, $+4.71$ to $+10.22$). The coupon reference already used the response ensemble. The repeat run matched all 2,030 of its labels. The $+15$ coupon gain in Table 2 compares two learners on reserved training rows.
+\sub{Which errors account for the remaining gap?}
+\captionline{Table 4. Recall by true outcome}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule Task & True outcome & Rows & Recovered & Recall\\\midrule
+Headline & A earned more clicks & 481 & 374 & 77.75\%\\
+ & B earned more clicks & 459 & 340 & 74.07\%\\
+Coupon & Accept & 1,154 & 967 & 83.80\%\\
+ & Decline & 876 & 591 & 67.47\%\\\bottomrule
+\end{tabular*}\end{center}
+The clearest asymmetry is in coupons. The model predicted acceptance for 285 respondents who would decline, and missed 187 who would accept. In headlines the recall gap between positions was smaller, at 3.68 points. Macro F1 weights both classes equally, while ROC AUC measures how well the scores rank outcomes across thresholds.
+\sub{How informative was model confidence?}
+For predictions with confidence from 50\% up to 60\%, headlines were correct on 114/206 and coupons on 185/353. At 90\% confidence or above, the respective counts were 182/192 and 303/313. Confidence therefore distinguished harder cases in this run. Evaluating a new referral rule would require selecting its threshold on training data first.\par
+The intervals use 5,000 bootstrap samples of the public validation groups (904 headline groups and 2,016 coupon groups). Resampling shared groups preserves dependence between related records. These intervals describe uncertainty on the released samples for the locked predictors. They do not include variation from retraining.
+\nextpage{4\quad Transfer, cost and reproduction}{What travels with the agent when the input format or scoring metric changes?}
+\captionline{Table 5. Separate public transfer checks using a fresh model for each task}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrlr@{}}
+\toprule Data & Input & Train & Holdout & Metric & Score\\\midrule
+Wine & Numeric & 133 & 45 & Macro F1 & 1.0000\\
+HWU64, eight intents & Text & 300 & 100 & Macro F1 & 0.8814\\
+Digits subset & Image & 375 & 125 & Accuracy & 98.40\%\\
+Wisconsin diagnostic & Numeric & 426 & 143 & ROC AUC & 0.9983\\\bottomrule
+\end{tabular*}\end{center}
+The transfer tasks exercise distinct input readers and evaluation metrics. Each score refers to its own holdout. In particular, Wine has only 45 held-out cases. The unseen course task will have its own specification and must be run after release.
+\sub{Resource use and AI disclosure}
+Each course task has a separate RMB 20 allowance. The two training runs produced six distinct campus request IDs. At the recorded peak rates of RMB 2 per million input tokens and RMB 8 per million output tokens, the DeepSeek totals were RMB 0.002046 for headlines and RMB 0.001878 for coupons. The headline encoder processed 835,217 input tokens locally across training and public prediction. At the development estimate of RMB 5 per million, this adds RMB 4.176085, giving a headline total of RMB 4.178131. The exact mainland encoder rate for 21 October 2026 still needs dated confirmation before formal cost reporting. Codex assisted implementation, debugging, verification and writing. Saved predictions and run logs supply the experimental evidence.
+\sub{Running the demonstration and checking the results}
+On the demonstration PC, open PowerShell on the Desktop. The first command verifies the project and course archive. The second starts a fresh two-task run with three scored campus proposals per task. It requires the configured campus gateway and local Qwen encoder.
+{\small\begin{verbatim}
+.\aiaa3102final.cmd --verify
+.\aiaa3102final.cmd
+\end{verbatim}}
+{\raggedright In the extracted \id{AIAA3102-SuperAgent} directory, \id{python -B main.py verify} checks the 188 packaged files. Table~2 can be traced through \id{logs/headline/challenger.json} and \id{logs/coupon/challenger.json} with the adjacent \id{confirmation.npz} files. Tables~3--4 use \id{evidence/confidence.json}. Table~5 uses \id{evidence/transfer-scores.json}.
+The separate demonstration run \id{20261203-185802-750756} contains \id{headline-public.csv}, \id{coupon-public.csv} and \id{usage.sqlite3}. Each task's \id{reserve/receipts.jsonl} links the paid requests to scored trials in \id{reserve/events.jsonl}. All 2,970 labels matched the packaged predictions. Course instructions require a final test accuracy for each released task. Those scores remain pending for this snapshot. The unseen task has a separate 24-hour submission window.\par}
+
+\captionline{Methodological references}
+{\small Cawley and Talbot (2010), \textit{On Over-fitting in Model Selection}, JMLR 11, 2079--2107, motivates the reserved comparison. Mitchell et al. (2019), \textit{Model Cards for Model Reporting}, FAT*, motivates the class-level analysis.}
+\end{document}
+
+
+

@@ -1,0 +1,76 @@
+{
+  "status": "ready",
+  "opened": [
+    {
+      "file": "README.md",
+      "sha256": "041361851eb68ca845a38839616553f5e1d6b6daf00c67d8fa911046b0af3b6f",
+      "bytes": 162
+    },
+    {
+      "file": "train.csv",
+      "sha256": "0f7061bf59aa4b611ab76c93ec8a9aff2f8a249c1250f0d5c53a714b7d931c87",
+      "bytes": 9213
+    }
+  ],
+  "evidence": [
+    {
+      "field": "target",
+      "line": 2,
+      "text": "Target: outcome"
+    },
+    {
+      "field": "features",
+      "line": 3,
+      "text": "Features: `f0`, `f1`, `f2`, `f3`, `f4`, `f5`, `f6`, `f7`, `f8`, `f9`, `f10`, `f11`, `f12`"
+    },
+    {
+      "field": "metric",
+      "line": 4,
+      "text": "Primary metric: macro F1.",
+      "mentions": [
+        "macro_f1"
+      ]
+    }
+  ],
+  "training_columns": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "outcome"
+  ],
+  "excluded_columns": [],
+  "readme": "README.md",
+  "format": ".csv",
+  "training_shape": [
+    133,
+    14
+  ],
+  "classes": 3,
+  "metric": "macro_f1",
+  "fields": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12"
+  ],
+  "target": "outcome"
+}

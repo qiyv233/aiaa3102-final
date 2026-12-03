@@ -1,0 +1,6 @@
+{
+  "model": "reserve/model.joblib",
+  "sha256": "32086e0325c253b230582fb6f0a0c61e6ef2022d5daaabb328212c9b18a12165",
+  "route": "reserve",
+  "reason": "metric needs probability scoring"
+}

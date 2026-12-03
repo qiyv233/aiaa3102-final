@@ -1,0 +1,1699 @@
+[
+  {
+    "id": "R1",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.4,
+      "family": "logit",
+      "crosses": [
+        [
+          "coupon",
+          "direction_same"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "coupon",
+          "time"
+        ],
+        [
+          "expiration",
+          "time"
+        ]
+      ],
+      "C": 0.5
+    },
+    "net": -28,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 461,
+        "FN": 340,
+        "fixed": 73,
+        "lost": 101
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 123,
+        "FN": 138,
+        "fixed": 64,
+        "lost": 85
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 57,
+        "FN": 100,
+        "fixed": 11,
+        "lost": 27
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 110,
+        "FN": 22,
+        "fixed": 12,
+        "lost": 13
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 130,
+        "FN": 114,
+        "fixed": 22,
+        "lost": 36
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 52,
+        "FN": 69,
+        "fixed": 12,
+        "lost": 11
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 112,
+        "FN": 35,
+        "fixed": 16,
+        "lost": 14
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 274,
+        "FN": 155,
+        "fixed": 38,
+        "lost": 52
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 187,
+        "FN": 185,
+        "fixed": 35,
+        "lost": 49
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 105,
+        "FN": 40,
+        "fixed": 12,
+        "lost": 23
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 68,
+        "FN": 68,
+        "fixed": 11,
+        "lost": 15
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 68,
+        "FN": 29,
+        "fixed": 10,
+        "lost": 15
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 124,
+        "FN": 94,
+        "fixed": 21,
+        "lost": 24
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 96,
+        "FN": 109,
+        "fixed": 19,
+        "lost": 24
+      }
+    },
+    "fold_net": [
+      -10,
+      -18
+    ]
+  },
+  {
+    "id": "R2",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.55,
+      "family": "hist",
+      "crosses": [
+        [
+          "coupon",
+          "direction_same"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "coupon",
+          "time"
+        ],
+        [
+          "expiration",
+          "time"
+        ]
+      ],
+      "iterations": 220,
+      "depth": 4,
+      "lr": 0.06,
+      "l2": 8
+    },
+    "net": -35,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 465,
+        "FN": 343,
+        "fixed": 97,
+        "lost": 132
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 121,
+        "FN": 128,
+        "fixed": 83,
+        "lost": 92
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 62,
+        "FN": 91,
+        "fixed": 19,
+        "lost": 31
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 112,
+        "FN": 24,
+        "fixed": 11,
+        "lost": 16
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 128,
+        "FN": 111,
+        "fixed": 40,
+        "lost": 49
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 52,
+        "FN": 79,
+        "fixed": 11,
+        "lost": 20
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 111,
+        "FN": 38,
+        "fixed": 16,
+        "lost": 16
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 274,
+        "FN": 170,
+        "fixed": 41,
+        "lost": 70
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 191,
+        "FN": 173,
+        "fixed": 56,
+        "lost": 62
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 105,
+        "FN": 41,
+        "fixed": 17,
+        "lost": 29
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 63,
+        "FN": 67,
+        "fixed": 20,
+        "lost": 18
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 67,
+        "FN": 31,
+        "fixed": 15,
+        "lost": 21
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 130,
+        "FN": 97,
+        "fixed": 21,
+        "lost": 33
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 100,
+        "FN": 107,
+        "fixed": 24,
+        "lost": 31
+      }
+    },
+    "fold_net": [
+      -14,
+      -21
+    ]
+  },
+  {
+    "id": "R3",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.5,
+      "family": "boost",
+      "crosses": [
+        [
+          "age",
+          "income"
+        ],
+        [
+          "coupon",
+          "direction_opp"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "has_children",
+          "maritalStatus"
+        ]
+      ],
+      "iterations": 180,
+      "depth": 4,
+      "lr": 0.05,
+      "l2": 12
+    },
+    "net": -13,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 470,
+        "FN": 316,
+        "fixed": 90,
+        "lost": 103
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 122,
+        "FN": 114,
+        "fixed": 77,
+        "lost": 73
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 70,
+        "fixed": 1,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 51,
+        "FN": 96,
+        "fixed": 14,
+        "lost": 20
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 116,
+        "FN": 14,
+        "fixed": 16,
+        "lost": 15
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 130,
+        "FN": 106,
+        "fixed": 34,
+        "lost": 40
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 55,
+        "FN": 72,
+        "fixed": 9,
+        "lost": 14
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 118,
+        "FN": 28,
+        "fixed": 17,
+        "lost": 14
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 279,
+        "FN": 145,
+        "fixed": 46,
+        "lost": 55
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 191,
+        "FN": 171,
+        "fixed": 44,
+        "lost": 48
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 99,
+        "FN": 35,
+        "fixed": 17,
+        "lost": 17
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 68,
+        "FN": 65,
+        "fixed": 13,
+        "lost": 14
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 77,
+        "FN": 27,
+        "fixed": 14,
+        "lost": 26
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 132,
+        "FN": 88,
+        "fixed": 19,
+        "lost": 24
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 94,
+        "FN": 101,
+        "fixed": 27,
+        "lost": 22
+      }
+    },
+    "fold_net": [
+      -12,
+      -1
+    ]
+  },
+  {
+    "id": "R4",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.6,
+      "family": "forest",
+      "crosses": [
+        [
+          "coupon",
+          "direction_same"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "coupon",
+          "time"
+        ],
+        [
+          "expiration",
+          "time"
+        ]
+      ],
+      "iterations": 300,
+      "leaf": 2
+    },
+    "net": -11,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 462,
+        "FN": 322,
+        "fixed": 112,
+        "lost": 123
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 119,
+        "FN": 114,
+        "fixed": 96,
+        "lost": 89
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 169,
+        "FN": 70,
+        "fixed": 1,
+        "lost": 1
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 59,
+        "FN": 88,
+        "fixed": 19,
+        "lost": 25
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 114,
+        "FN": 20,
+        "fixed": 14,
+        "lost": 17
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 128,
+        "FN": 106,
+        "fixed": 43,
+        "lost": 47
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 55,
+        "FN": 75,
+        "fixed": 13,
+        "lost": 21
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 106,
+        "FN": 33,
+        "fixed": 23,
+        "lost": 13
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 282,
+        "FN": 149,
+        "fixed": 52,
+        "lost": 68
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 180,
+        "FN": 173,
+        "fixed": 60,
+        "lost": 55
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 102,
+        "FN": 32,
+        "fixed": 21,
+        "lost": 21
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 66,
+        "FN": 65,
+        "fixed": 19,
+        "lost": 18
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 71,
+        "FN": 27,
+        "fixed": 13,
+        "lost": 19
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 127,
+        "FN": 93,
+        "fixed": 26,
+        "lost": 31
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 96,
+        "FN": 105,
+        "fixed": 33,
+        "lost": 34
+      }
+    },
+    "fold_net": [
+      -18,
+      7
+    ]
+  },
+  {
+    "id": "R5",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.5,
+      "family": "tabm",
+      "crosses": [
+        [
+          "age",
+          "income"
+        ],
+        [
+          "coupon",
+          "direction_same"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "has_children",
+          "maritalStatus"
+        ]
+      ],
+      "width": 96,
+      "dropout": 0.2
+    },
+    "net": -24,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 471,
+        "FN": 326,
+        "fixed": 79,
+        "lost": 103
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 134,
+        "FN": 120,
+        "fixed": 73,
+        "lost": 87
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 68,
+        "FN": 83,
+        "fixed": 14,
+        "lost": 24
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 110,
+        "FN": 21,
+        "fixed": 10,
+        "lost": 10
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 128,
+        "FN": 113,
+        "fixed": 27,
+        "lost": 38
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 58,
+        "FN": 70,
+        "fixed": 14,
+        "lost": 20
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 107,
+        "FN": 39,
+        "fixed": 14,
+        "lost": 11
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 281,
+        "FN": 155,
+        "fixed": 39,
+        "lost": 60
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 190,
+        "FN": 171,
+        "fixed": 40,
+        "lost": 43
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 104,
+        "FN": 38,
+        "fixed": 13,
+        "lost": 21
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 67,
+        "FN": 72,
+        "fixed": 12,
+        "lost": 19
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 67,
+        "FN": 32,
+        "fixed": 13,
+        "lost": 20
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 130,
+        "FN": 92,
+        "fixed": 20,
+        "lost": 27
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 103,
+        "FN": 92,
+        "fixed": 21,
+        "lost": 16
+      }
+    },
+    "fold_net": [
+      -9,
+      -15
+    ]
+  },
+  {
+    "id": "R6",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.45,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ],
+        [
+          "coupon",
+          "expiration"
+        ],
+        [
+          "coupon",
+          "income"
+        ]
+      ],
+      "iterations": 240,
+      "depth": 5,
+      "lr": 0.035,
+      "l2": 6
+    },
+    "net": -15,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 470,
+        "FN": 318,
+        "fixed": 83,
+        "lost": 98
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 129,
+        "FN": 114,
+        "fixed": 74,
+        "lost": 77
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 56,
+        "FN": 93,
+        "fixed": 15,
+        "lost": 23
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 113,
+        "FN": 14,
+        "fixed": 16,
+        "lost": 12
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 132,
+        "FN": 105,
+        "fixed": 31,
+        "lost": 38
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 53,
+        "FN": 75,
+        "fixed": 6,
+        "lost": 12
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 116,
+        "FN": 31,
+        "fixed": 15,
+        "lost": 13
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 280,
+        "FN": 151,
+        "fixed": 39,
+        "lost": 55
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 190,
+        "FN": 167,
+        "fixed": 44,
+        "lost": 43
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 103,
+        "FN": 32,
+        "fixed": 18,
+        "lost": 19
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 68,
+        "FN": 67,
+        "fixed": 8,
+        "lost": 11
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 73,
+        "FN": 30,
+        "fixed": 11,
+        "lost": 22
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 127,
+        "FN": 91,
+        "fixed": 22,
+        "lost": 25
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 99,
+        "FN": 98,
+        "fixed": 24,
+        "lost": 21
+      }
+    },
+    "fold_net": [
+      -12,
+      -3
+    ]
+  },
+  {
+    "id": "R7",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.3,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "CarryAway",
+          "expiration"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ],
+        [
+          "RestaurantLessThan20",
+          "coupon"
+        ]
+      ],
+      "iterations": 140,
+      "depth": 3,
+      "lr": 0.04,
+      "l2": 20
+    },
+    "net": -4,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 463,
+        "FN": 314,
+        "fixed": 53,
+        "lost": 57
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 129,
+        "FN": 115,
+        "fixed": 50,
+        "lost": 54
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 61,
+        "FN": 90,
+        "fixed": 6,
+        "lost": 16
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 107,
+        "FN": 18,
+        "fixed": 11,
+        "lost": 5
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 124,
+        "FN": 107,
+        "fixed": 21,
+        "lost": 22
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 55,
+        "FN": 67,
+        "fixed": 3,
+        "lost": 3
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 116,
+        "FN": 32,
+        "fixed": 12,
+        "lost": 11
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 278,
+        "FN": 142,
+        "fixed": 27,
+        "lost": 32
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 185,
+        "FN": 172,
+        "fixed": 26,
+        "lost": 25
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 99,
+        "FN": 39,
+        "fixed": 8,
+        "lost": 12
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 71,
+        "FN": 66,
+        "fixed": 5,
+        "lost": 10
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 67,
+        "FN": 28,
+        "fixed": 11,
+        "lost": 14
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 127,
+        "FN": 86,
+        "fixed": 15,
+        "lost": 13
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 99,
+        "FN": 95,
+        "fixed": 14,
+        "lost": 8
+      }
+    },
+    "fold_net": [
+      1,
+      -5
+    ]
+  },
+  {
+    "id": "R8",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.35,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "CarryAway",
+          "expiration"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ],
+        [
+          "RestaurantLessThan20",
+          "coupon"
+        ]
+      ],
+      "iterations": 200,
+      "depth": 4,
+      "lr": 0.03,
+      "l2": 14
+    },
+    "net": 6,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 457,
+        "FN": 310,
+        "fixed": 75,
+        "lost": 69
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 123,
+        "FN": 109,
+        "fixed": 70,
+        "lost": 62
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 56,
+        "FN": 90,
+        "fixed": 13,
+        "lost": 18
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 110,
+        "FN": 16,
+        "fixed": 13,
+        "lost": 8
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 121,
+        "FN": 104,
+        "fixed": 29,
+        "lost": 24
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 55,
+        "FN": 69,
+        "fixed": 5,
+        "lost": 7
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 115,
+        "FN": 31,
+        "fixed": 15,
+        "lost": 12
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 274,
+        "FN": 144,
+        "fixed": 35,
+        "lost": 38
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 183,
+        "FN": 166,
+        "fixed": 40,
+        "lost": 31
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 99,
+        "FN": 35,
+        "fixed": 15,
+        "lost": 15
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 70,
+        "FN": 66,
+        "fixed": 7,
+        "lost": 11
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 65,
+        "FN": 27,
+        "fixed": 12,
+        "lost": 12
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 125,
+        "FN": 87,
+        "fixed": 21,
+        "lost": 18
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 98,
+        "FN": 95,
+        "fixed": 20,
+        "lost": 13
+      }
+    },
+    "fold_net": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "R9",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.4,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "expiration"
+        ],
+        [
+          "CarryAway",
+          "RestaurantLessThan20"
+        ],
+        [
+          "CoffeeHouse",
+          "income"
+        ],
+        [
+          "Restaurant20To50",
+          "RestaurantLessThan20"
+        ]
+      ],
+      "iterations": 260,
+      "depth": 5,
+      "lr": 0.028,
+      "l2": 9
+    },
+    "net": -9,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 466,
+        "FN": 316,
+        "fixed": 72,
+        "lost": 81
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 129,
+        "FN": 115,
+        "fixed": 69,
+        "lost": 73
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 60,
+        "FN": 89,
+        "fixed": 9,
+        "lost": 17
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 110,
+        "FN": 15,
+        "fixed": 14,
+        "lost": 8
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 130,
+        "FN": 109,
+        "fixed": 24,
+        "lost": 33
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 51,
+        "FN": 70,
+        "fixed": 10,
+        "lost": 9
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 115,
+        "FN": 33,
+        "fixed": 15,
+        "lost": 14
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 278,
+        "FN": 143,
+        "fixed": 34,
+        "lost": 40
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 188,
+        "FN": 173,
+        "fixed": 38,
+        "lost": 41
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 101,
+        "FN": 35,
+        "fixed": 12,
+        "lost": 14
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 70,
+        "FN": 66,
+        "fixed": 9,
+        "lost": 13
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 70,
+        "FN": 28,
+        "fixed": 12,
+        "lost": 18
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 127,
+        "FN": 92,
+        "fixed": 17,
+        "lost": 21
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 98,
+        "FN": 95,
+        "fixed": 22,
+        "lost": 15
+      }
+    },
+    "fold_net": [
+      -6,
+      -3
+    ]
+  },
+  {
+    "id": "R10",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.4,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "CarryAway",
+          "coupon"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ],
+        [
+          "RestaurantLessThan20",
+          "expiration"
+        ]
+      ],
+      "iterations": 260,
+      "depth": 5,
+      "lr": 0.025,
+      "l2": 10
+    },
+    "net": -2,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 465,
+        "FN": 310,
+        "fixed": 78,
+        "lost": 80
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 129,
+        "FN": 107,
+        "fixed": 73,
+        "lost": 69
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 60,
+        "FN": 90,
+        "fixed": 13,
+        "lost": 22
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 111,
+        "FN": 14,
+        "fixed": 15,
+        "lost": 9
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 126,
+        "FN": 108,
+        "fixed": 29,
+        "lost": 33
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 54,
+        "FN": 68,
+        "fixed": 6,
+        "lost": 6
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 114,
+        "FN": 30,
+        "fixed": 15,
+        "lost": 10
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 281,
+        "FN": 143,
+        "fixed": 35,
+        "lost": 44
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 184,
+        "FN": 167,
+        "fixed": 43,
+        "lost": 36
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 99,
+        "FN": 34,
+        "fixed": 17,
+        "lost": 16
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 69,
+        "FN": 67,
+        "fixed": 8,
+        "lost": 12
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 68,
+        "FN": 28,
+        "fixed": 12,
+        "lost": 16
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 128,
+        "FN": 88,
+        "fixed": 21,
+        "lost": 22
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 101,
+        "FN": 93,
+        "fixed": 20,
+        "lost": 14
+      }
+    },
+    "fold_net": [
+      1,
+      -3
+    ]
+  },
+  {
+    "id": "R11",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.4,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "CarryAway",
+          "expiration"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ],
+        [
+          "RestaurantLessThan20",
+          "direction_same"
+        ]
+      ],
+      "iterations": 220,
+      "depth": 4,
+      "lr": 0.03,
+      "l2": 14
+    },
+    "net": 5,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 460,
+        "FN": 308,
+        "fixed": 78,
+        "lost": 73
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 124,
+        "FN": 105,
+        "fixed": 72,
+        "lost": 61
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 56,
+        "FN": 92,
+        "fixed": 12,
+        "lost": 19
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 111,
+        "FN": 13,
+        "fixed": 16,
+        "lost": 9
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 122,
+        "FN": 106,
+        "fixed": 31,
+        "lost": 29
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 56,
+        "FN": 67,
+        "fixed": 4,
+        "lost": 5
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 115,
+        "FN": 30,
+        "fixed": 15,
+        "lost": 11
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 275,
+        "FN": 142,
+        "fixed": 35,
+        "lost": 37
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 185,
+        "FN": 166,
+        "fixed": 43,
+        "lost": 36
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 99,
+        "FN": 34,
+        "fixed": 15,
+        "lost": 14
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 69,
+        "FN": 67,
+        "fixed": 8,
+        "lost": 12
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 67,
+        "FN": 27,
+        "fixed": 12,
+        "lost": 14
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 127,
+        "FN": 86,
+        "fixed": 21,
+        "lost": 19
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 98,
+        "FN": 94,
+        "fixed": 22,
+        "lost": 14
+      }
+    },
+    "fold_net": [
+      5,
+      0
+    ]
+  },
+  {
+    "id": "R12",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.3,
+      "family": "boost",
+      "crosses": [
+        [
+          "Bar",
+          "coupon"
+        ],
+        [
+          "Bar",
+          "expiration"
+        ],
+        [
+          "CarryAway",
+          "coupon"
+        ],
+        [
+          "CoffeeHouse",
+          "coupon"
+        ]
+      ],
+      "iterations": 200,
+      "depth": 4,
+      "lr": 0.03,
+      "l2": 14
+    },
+    "net": -1,
+    "errors": {
+      "all": {
+        "n": 3044,
+        "FP": 463,
+        "FN": 311,
+        "fixed": 54,
+        "lost": 55
+      },
+      "uncertain_reference": {
+        "n": 538,
+        "FP": 129,
+        "FN": 112,
+        "fixed": 52,
+        "lost": 53
+      },
+      "confident_reference": {
+        "n": 1593,
+        "FP": 168,
+        "FN": 71,
+        "fixed": 0,
+        "lost": 0
+      },
+      "coupon=Bar": {
+        "n": 502,
+        "FP": 58,
+        "FN": 88,
+        "fixed": 8,
+        "lost": 13
+      },
+      "coupon=Carry out & Take away": {
+        "n": 555,
+        "FP": 107,
+        "FN": 19,
+        "fixed": 10,
+        "lost": 5
+      },
+      "coupon=Coffee House": {
+        "n": 958,
+        "FP": 125,
+        "FN": 106,
+        "fixed": 21,
+        "lost": 22
+      },
+      "coupon=Restaurant(20-50)": {
+        "n": 364,
+        "FP": 56,
+        "FN": 67,
+        "fixed": 3,
+        "lost": 4
+      },
+      "coupon=Restaurant(<20)": {
+        "n": 665,
+        "FP": 117,
+        "FN": 31,
+        "fixed": 12,
+        "lost": 11
+      },
+      "expiration=1d": {
+        "n": 1730,
+        "FP": 274,
+        "FN": 144,
+        "fixed": 26,
+        "lost": 29
+      },
+      "expiration=2h": {
+        "n": 1314,
+        "FP": 189,
+        "FN": 167,
+        "fixed": 28,
+        "lost": 26
+      },
+      "time=10AM": {
+        "n": 532,
+        "FP": 98,
+        "FN": 36,
+        "fixed": 12,
+        "lost": 12
+      },
+      "time=10PM": {
+        "n": 473,
+        "FP": 71,
+        "FN": 66,
+        "fixed": 4,
+        "lost": 9
+      },
+      "time=2PM": {
+        "n": 482,
+        "FP": 65,
+        "FN": 28,
+        "fixed": 10,
+        "lost": 11
+      },
+      "time=6PM": {
+        "n": 808,
+        "FP": 128,
+        "FN": 87,
+        "fixed": 15,
+        "lost": 15
+      },
+      "time=7AM": {
+        "n": 749,
+        "FP": 101,
+        "FN": 94,
+        "fixed": 13,
+        "lost": 8
+      }
+    },
+    "fold_net": [
+      2,
+      -3
+    ]
+  }
+]

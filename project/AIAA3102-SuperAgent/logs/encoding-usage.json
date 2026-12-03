@@ -1,0 +1,52 @@
+[
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "state": "settled",
+    "model": "ops-qwen3-embedding-0.6b",
+    "prompt_tokens": 274342,
+    "completion_tokens": 0,
+    "amount": "1.37171",
+    "phase": "development",
+    "request_id": "local-qwen-bbcbff6f796e442ba8e54e6730e6e2f4-cf23df69a6e44f43b8ea36089776c820"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "state": "settled",
+    "model": "ops-qwen3-embedding-0.6b",
+    "prompt_tokens": 139904,
+    "completion_tokens": 0,
+    "amount": "0.69952",
+    "phase": "development",
+    "request_id": "local-qwen-bbcbff6f796e442ba8e54e6730e6e2f4-e7092f1dd90b4de3abb0be14e3e18cc9"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "state": "settled",
+    "model": "ops-qwen3-embedding-0.6b",
+    "prompt_tokens": 139894,
+    "completion_tokens": 0,
+    "amount": "0.69947",
+    "phase": "development",
+    "request_id": "local-qwen-bbcbff6f796e442ba8e54e6730e6e2f4-996bd322eebd49dc8c62a2f186010cd2"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "state": "settled",
+    "model": "ops-qwen3-embedding-0.6b",
+    "prompt_tokens": 187161,
+    "completion_tokens": 0,
+    "amount": "0.935805",
+    "phase": "development",
+    "request_id": "local-qwen-bbcbff6f796e442ba8e54e6730e6e2f4-62249fbe4b9249958fd6549bdbf02fcc"
+  },
+  {
+    "task": "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c",
+    "state": "settled",
+    "model": "ops-qwen3-embedding-0.6b",
+    "prompt_tokens": 93916,
+    "completion_tokens": 0,
+    "amount": "0.46958",
+    "phase": "development",
+    "request_id": "local-qwen-bbcbff6f796e442ba8e54e6730e6e2f4-954e4e83705741d298cd150b1218da27"
+  }
+]

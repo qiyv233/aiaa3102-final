@@ -1,0 +1,62 @@
+{
+  "a": {
+    "source": "Wine",
+    "train": 133,
+    "evaluated": 45,
+    "metric": "macro_f1",
+    "score": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "route": "primary",
+    "model_sha256": "b923fea1009a849ab82fa51a0b2274a9957ee95ea936446566f824ff0aa13db1",
+    "campus_calls": 0,
+    "standard_rmb": "0"
+  },
+  "b": {
+    "source": "HWU64 training subset",
+    "train": 300,
+    "evaluated": 100,
+    "metric": "macro_f1",
+    "score": 0.8813953920475659,
+    "ci95": [
+      0.8143346331468521,
+      0.940296373714852
+    ],
+    "route": "primary",
+    "model_sha256": "c4e4fed42da6255eb5e071d62e1e72a4086fe105f65cb583f96e0ca46972a44f",
+    "campus_calls": 0,
+    "standard_rmb": "0"
+  },
+  "c": {
+    "source": "Digits training subset",
+    "train": 375,
+    "evaluated": 125,
+    "metric": "accuracy",
+    "score": 0.984,
+    "ci95": [
+      0.96,
+      1.0
+    ],
+    "route": "primary",
+    "model_sha256": "257508a0dfeb8cd8c6b0e7aa9dec7dd2e712edcaeb040e83dbf405ea289eb197",
+    "campus_calls": 0,
+    "standard_rmb": "0"
+  },
+  "d": {
+    "source": "Breast Cancer Wisconsin (Diagnostic)",
+    "train": 426,
+    "evaluated": 143,
+    "metric": "roc_auc",
+    "score": 0.9983228511530399,
+    "ci95": [
+      0.9937106918238994,
+      1.0
+    ],
+    "route": "reserve",
+    "model_sha256": "32086e0325c253b230582fb6f0a0c61e6ef2022d5daaabb328212c9b18a12165",
+    "campus_calls": 2,
+    "standard_rmb": "0.001116"
+  }
+}

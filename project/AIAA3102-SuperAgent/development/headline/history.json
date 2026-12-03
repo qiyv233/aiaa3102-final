@@ -1,0 +1,933 @@
+[
+  {
+    "id": "R1",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 1.0,
+      "family": "logit",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "both",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 0.5
+    },
+    "net": -225,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 496,
+        "FN": 536,
+        "fixed": 223,
+        "lost": 448
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 195,
+        "FN": 214,
+        "fixed": 123,
+        "lost": 198
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 114,
+        "FN": 125,
+        "fixed": 13,
+        "lost": 77
+      },
+      "similar": {
+        "n": 267,
+        "FP": 51,
+        "FN": 68,
+        "fixed": 34,
+        "lost": 42
+      },
+      "different": {
+        "n": 2846,
+        "FP": 445,
+        "FN": 468,
+        "fixed": 189,
+        "lost": 406
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 82,
+        "FN": 62,
+        "fixed": 24,
+        "lost": 66
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 54,
+        "FN": 106,
+        "fixed": 31,
+        "lost": 74
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 26,
+        "FN": 74,
+        "fixed": 19,
+        "lost": 42
+      }
+    },
+    "fold_net": [
+      -133,
+      -92
+    ]
+  },
+  {
+    "id": "R2",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.6,
+      "family": "margin",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "both",
+      "word_max": 2,
+      "char_max": 4,
+      "C": 0.1
+    },
+    "net": -51,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 435,
+        "FN": 423,
+        "fixed": 69,
+        "lost": 120
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 200,
+        "FN": 186,
+        "fixed": 58,
+        "lost": 110
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 54,
+        "FN": 55,
+        "fixed": 12,
+        "lost": 10
+      },
+      "different": {
+        "n": 2846,
+        "FP": 381,
+        "FN": 368,
+        "fixed": 57,
+        "lost": 110
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 70,
+        "FN": 52,
+        "fixed": 4,
+        "lost": 24
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 48,
+        "FN": 77,
+        "fixed": 9,
+        "lost": 17
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 31,
+        "FN": 52,
+        "fixed": 4,
+        "lost": 10
+      }
+    },
+    "fold_net": [
+      -31,
+      -20
+    ]
+  },
+  {
+    "id": "R3",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.5,
+      "family": "kernel",
+      "style": 1.5,
+      "view": "edit",
+      "analyzer": "word",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 2.0,
+      "gamma": 0.05
+    },
+    "net": -23,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 405,
+        "FN": 425,
+        "fixed": 89,
+        "lost": 112
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 173,
+        "FN": 180,
+        "fixed": 80,
+        "lost": 99
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 56,
+        "FN": 54,
+        "fixed": 16,
+        "lost": 15
+      },
+      "different": {
+        "n": 2846,
+        "FP": 349,
+        "FN": 371,
+        "fixed": 73,
+        "lost": 97
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 67,
+        "FN": 47,
+        "fixed": 6,
+        "lost": 18
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 37,
+        "FN": 82,
+        "fixed": 16,
+        "lost": 18
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 23,
+        "FN": 60,
+        "fixed": 8,
+        "lost": 14
+      }
+    },
+    "fold_net": [
+      -18,
+      -5
+    ]
+  },
+  {
+    "id": "R4",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.4,
+      "family": "neighbors",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "both",
+      "word_max": 2,
+      "char_max": 5,
+      "neighbors": 21
+    },
+    "net": -35,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 417,
+        "FN": 425,
+        "fixed": 117,
+        "lost": 152
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 179,
+        "FN": 180,
+        "fixed": 103,
+        "lost": 128
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 54,
+        "FN": 52,
+        "fixed": 26,
+        "lost": 21
+      },
+      "different": {
+        "n": 2846,
+        "FP": 363,
+        "FN": 373,
+        "fixed": 91,
+        "lost": 131
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 71,
+        "FN": 41,
+        "fixed": 11,
+        "lost": 21
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 35,
+        "FN": 79,
+        "fixed": 24,
+        "lost": 21
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 28,
+        "FN": 59,
+        "fixed": 10,
+        "lost": 20
+      }
+    },
+    "fold_net": [
+      -25,
+      -10
+    ]
+  },
+  {
+    "id": "R5",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.55,
+      "family": "kernel",
+      "style": 1.5,
+      "view": "edit",
+      "analyzer": "char",
+      "word_max": 2,
+      "char_max": 4,
+      "C": 1.2,
+      "gamma": 0.02
+    },
+    "net": -36,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 411,
+        "FN": 432,
+        "fixed": 108,
+        "lost": 144
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 172,
+        "FN": 182,
+        "fixed": 94,
+        "lost": 114
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 92,
+        "fixed": 0,
+        "lost": 1
+      },
+      "similar": {
+        "n": 267,
+        "FP": 56,
+        "FN": 53,
+        "fixed": 18,
+        "lost": 16
+      },
+      "different": {
+        "n": 2846,
+        "FP": 355,
+        "FN": 379,
+        "fixed": 90,
+        "lost": 128
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 70,
+        "FN": 44,
+        "fixed": 8,
+        "lost": 20
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 33,
+        "FN": 87,
+        "fixed": 21,
+        "lost": 24
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 20,
+        "FN": 64,
+        "fixed": 12,
+        "lost": 19
+      }
+    },
+    "fold_net": [
+      -32,
+      -4
+    ]
+  },
+  {
+    "id": "R6",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.45,
+      "family": "kernel",
+      "style": 2.5,
+      "view": "edit",
+      "analyzer": "char",
+      "word_max": 2,
+      "char_max": 6,
+      "C": 0.8,
+      "gamma": 0.03
+    },
+    "net": -9,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 408,
+        "FN": 408,
+        "fixed": 73,
+        "lost": 82
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 173,
+        "FN": 169,
+        "fixed": 71,
+        "lost": 79
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 57,
+        "FN": 55,
+        "fixed": 15,
+        "lost": 16
+      },
+      "different": {
+        "n": 2846,
+        "FP": 351,
+        "FN": 353,
+        "fixed": 58,
+        "lost": 66
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 67,
+        "FN": 46,
+        "fixed": 5,
+        "lost": 16
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 38,
+        "FN": 77,
+        "fixed": 13,
+        "lost": 11
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 24,
+        "FN": 55,
+        "fixed": 7,
+        "lost": 9
+      }
+    },
+    "fold_net": [
+      -7,
+      -2
+    ]
+  },
+  {
+    "id": "R7",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.5,
+      "family": "kernel",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "word",
+      "word_max": 3,
+      "char_max": 5,
+      "C": 1.5,
+      "gamma": 0.08
+    },
+    "net": -21,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 400,
+        "FN": 428,
+        "fixed": 93,
+        "lost": 114
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 169,
+        "FN": 184,
+        "fixed": 82,
+        "lost": 101
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 55,
+        "FN": 54,
+        "fixed": 16,
+        "lost": 14
+      },
+      "different": {
+        "n": 2846,
+        "FP": 345,
+        "FN": 374,
+        "fixed": 77,
+        "lost": 100
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 67,
+        "FN": 46,
+        "fixed": 7,
+        "lost": 18
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 34,
+        "FN": 84,
+        "fixed": 18,
+        "lost": 19
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 21,
+        "FN": 62,
+        "fixed": 10,
+        "lost": 16
+      }
+    },
+    "fold_net": [
+      -22,
+      1
+    ]
+  },
+  {
+    "id": "R8",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.35,
+      "family": "kernel",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "word",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 1.0,
+      "gamma": 0.05
+    },
+    "net": -4,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 403,
+        "FN": 408,
+        "fixed": 65,
+        "lost": 69
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 166,
+        "FN": 171,
+        "fixed": 65,
+        "lost": 68
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 56,
+        "FN": 51,
+        "fixed": 10,
+        "lost": 6
+      },
+      "different": {
+        "n": 2846,
+        "FP": 347,
+        "FN": 357,
+        "fixed": 55,
+        "lost": 63
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 66,
+        "FN": 46,
+        "fixed": 6,
+        "lost": 16
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 39,
+        "FN": 79,
+        "fixed": 12,
+        "lost": 13
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 26,
+        "FN": 56,
+        "fixed": 5,
+        "lost": 10
+      }
+    },
+    "fold_net": [
+      -6,
+      2
+    ]
+  },
+  {
+    "id": "R9",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.3,
+      "family": "margin",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "both",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 0.3
+    },
+    "net": -17,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 414,
+        "FN": 410,
+        "fixed": 30,
+        "lost": 47
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 178,
+        "FN": 173,
+        "fixed": 30,
+        "lost": 47
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 55,
+        "FN": 59,
+        "fixed": 2,
+        "lost": 5
+      },
+      "different": {
+        "n": 2846,
+        "FP": 359,
+        "FN": 351,
+        "fixed": 28,
+        "lost": 42
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 57,
+        "FN": 51,
+        "fixed": 3,
+        "lost": 9
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 47,
+        "FN": 69,
+        "fixed": 6,
+        "lost": 5
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 33,
+        "FN": 49,
+        "fixed": 0,
+        "lost": 5
+      }
+    },
+    "fold_net": [
+      -7,
+      -10
+    ]
+  },
+  {
+    "id": "R10",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.25,
+      "family": "kernel",
+      "style": 2.5,
+      "view": "edit",
+      "analyzer": "char",
+      "word_max": 2,
+      "char_max": 6,
+      "C": 0.8,
+      "gamma": 0.03
+    },
+    "net": -5,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 403,
+        "FN": 409,
+        "fixed": 34,
+        "lost": 39
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 167,
+        "FN": 172,
+        "fixed": 34,
+        "lost": 39
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 56,
+        "FN": 55,
+        "fixed": 6,
+        "lost": 6
+      },
+      "different": {
+        "n": 2846,
+        "FP": 347,
+        "FN": 354,
+        "fixed": 28,
+        "lost": 33
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 59,
+        "FN": 50,
+        "fixed": 1,
+        "lost": 8
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 44,
+        "FN": 72,
+        "fixed": 6,
+        "lost": 5
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 29,
+        "FN": 53,
+        "fixed": 1,
+        "lost": 6
+      }
+    },
+    "fold_net": [
+      -8,
+      3
+    ]
+  },
+  {
+    "id": "R11",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.3,
+      "family": "kernel",
+      "style": 1.5,
+      "view": "edges",
+      "analyzer": "word",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 1.0,
+      "gamma": 0.06
+    },
+    "net": -4,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 401,
+        "FN": 410,
+        "fixed": 47,
+        "lost": 51
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 165,
+        "FN": 173,
+        "fixed": 47,
+        "lost": 51
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 58,
+        "FN": 54,
+        "fixed": 7,
+        "lost": 8
+      },
+      "different": {
+        "n": 2846,
+        "FP": 343,
+        "FN": 356,
+        "fixed": 40,
+        "lost": 43
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 61,
+        "FN": 48,
+        "fixed": 3,
+        "lost": 10
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 42,
+        "FN": 75,
+        "fixed": 8,
+        "lost": 8
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 28,
+        "FN": 54,
+        "fixed": 3,
+        "lost": 8
+      }
+    },
+    "fold_net": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "id": "R12",
+    "origin": "DeepSeek",
+    "config": {
+      "weight": 0.5,
+      "family": "logit",
+      "style": 1.0,
+      "view": "full",
+      "analyzer": "both",
+      "word_max": 2,
+      "char_max": 5,
+      "C": 0.8
+    },
+    "net": -74,
+    "errors": {
+      "all": {
+        "n": 3113,
+        "FP": 440,
+        "FN": 441,
+        "fixed": 90,
+        "lost": 164
+      },
+      "uncertain_reference": {
+        "n": 786,
+        "FP": 200,
+        "FN": 194,
+        "fixed": 74,
+        "lost": 134
+      },
+      "confident_reference": {
+        "n": 1372,
+        "FP": 84,
+        "FN": 91,
+        "fixed": 0,
+        "lost": 0
+      },
+      "similar": {
+        "n": 267,
+        "FP": 55,
+        "FN": 55,
+        "fixed": 14,
+        "lost": 13
+      },
+      "different": {
+        "n": 2846,
+        "FP": 385,
+        "FN": 386,
+        "fixed": 76,
+        "lost": 151
+      },
+      "A_longer_15": {
+        "n": 466,
+        "FP": 73,
+        "FN": 53,
+        "fixed": 8,
+        "lost": 32
+      },
+      "B_longer_15": {
+        "n": 501,
+        "FP": 48,
+        "FN": 83,
+        "fixed": 11,
+        "lost": 25
+      },
+      "only_A_question": {
+        "n": 373,
+        "FP": 30,
+        "FN": 54,
+        "fixed": 6,
+        "lost": 13
+      }
+    },
+    "fold_net": [
+      -44,
+      -30
+    ]
+  }
+]

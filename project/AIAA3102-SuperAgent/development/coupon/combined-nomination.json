@@ -1,0 +1,226 @@
+{
+  "candidates": [
+    {
+      "id": "R7",
+      "config": {
+        "weight": 0.27,
+        "family": "forest",
+        "crosses": [
+          [
+            "Bar",
+            "coupon"
+          ],
+          [
+            "CarryAway",
+            "coupon"
+          ],
+          [
+            "Restaurant20To50",
+            "coupon"
+          ],
+          [
+            "coupon",
+            "expiration"
+          ]
+        ],
+        "iterations": 340,
+        "leaf": 4
+      },
+      "net": 30,
+      "fold_net": [
+        6,
+        18,
+        -4,
+        10
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "warm-R8",
+      "config": {
+        "weight": 0.3,
+        "family": "forest",
+        "crosses": [
+          [
+            "coupon",
+            "direction_same"
+          ],
+          [
+            "coupon",
+            "time"
+          ],
+          [
+            "coupon",
+            "toCoupon_GEQ15min"
+          ],
+          [
+            "expiration",
+            "toCoupon_GEQ25min"
+          ]
+        ],
+        "iterations": 300,
+        "leaf": 3
+      },
+      "net": 24,
+      "fold_net": [
+        8,
+        16,
+        -6,
+        6
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "warm-R9",
+      "config": {
+        "weight": 0.25,
+        "family": "forest",
+        "crosses": [
+          [
+            "coupon",
+            "expiration"
+          ],
+          [
+            "coupon",
+            "time"
+          ],
+          [
+            "coupon",
+            "toCoupon_GEQ15min"
+          ],
+          [
+            "direction_same",
+            "expiration"
+          ]
+        ],
+        "iterations": 340,
+        "leaf": 4
+      },
+      "net": 28,
+      "fold_net": [
+        7,
+        15,
+        2,
+        4
+      ],
+      "qualifies": false,
+      "origin": "archive"
+    },
+    {
+      "id": "R8",
+      "net": 11,
+      "fold_net": [
+        4,
+        2,
+        1,
+        4
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.35,
+        "family": "boost",
+        "crosses": [
+          [
+            "Bar",
+            "coupon"
+          ],
+          [
+            "CarryAway",
+            "expiration"
+          ],
+          [
+            "CoffeeHouse",
+            "coupon"
+          ],
+          [
+            "RestaurantLessThan20",
+            "coupon"
+          ]
+        ],
+        "iterations": 200,
+        "depth": 4,
+        "lr": 0.03,
+        "l2": 14
+      }
+    },
+    {
+      "id": "R11",
+      "net": 2,
+      "fold_net": [
+        5,
+        0,
+        -2,
+        -1
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.4,
+        "family": "boost",
+        "crosses": [
+          [
+            "Bar",
+            "coupon"
+          ],
+          [
+            "CarryAway",
+            "expiration"
+          ],
+          [
+            "CoffeeHouse",
+            "coupon"
+          ],
+          [
+            "RestaurantLessThan20",
+            "direction_same"
+          ]
+        ],
+        "iterations": 220,
+        "depth": 4,
+        "lr": 0.03,
+        "l2": 14
+      }
+    },
+    {
+      "id": "R12",
+      "net": 4,
+      "fold_net": [
+        2,
+        -3,
+        6,
+        -1
+      ],
+      "origin": "live",
+      "config": {
+        "weight": 0.3,
+        "family": "boost",
+        "crosses": [
+          [
+            "Bar",
+            "coupon"
+          ],
+          [
+            "Bar",
+            "expiration"
+          ],
+          [
+            "CarryAway",
+            "coupon"
+          ],
+          [
+            "CoffeeHouse",
+            "coupon"
+          ]
+        ],
+        "iterations": 200,
+        "depth": 4,
+        "lr": 0.03,
+        "l2": 14
+      }
+    }
+  ],
+  "minimum_net": 31,
+  "minimum_positive_folds": 3,
+  "nominee": null
+}

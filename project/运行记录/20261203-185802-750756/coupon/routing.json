@@ -1,0 +1,10 @@
+{
+  "kind": "categorical",
+  "metric": "accuracy",
+  "classes": 2,
+  "training_rows": 8117,
+  "ranking_rows": 6087,
+  "primary_score": 0.7530803351404632,
+  "prior_score": 0.568424511253491,
+  "reason": "primary beat class prior"
+}

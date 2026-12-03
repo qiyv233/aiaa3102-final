@@ -1,0 +1,5 @@
+{
+  "local_check_net": -6,
+  "ds_nominee": "split_ds",
+  "interpretation": "The anchor_weighted screen at t=0.6 showed a +6 net, but the independent fold check reversed it to -6, so that gain is not verified. Among ds_trials, split_ds at t=0.6 is the only candidate meeting the routing threshold with positive net in both pilot folds (+1, +5) and the highest incremental net (+6) at 20 DS calls; however, it remains exploratory because no independent confirmation is present. Standalone forest/boost/logit all show negative nets and are not nominees. No public accuracy is inferred."
+}

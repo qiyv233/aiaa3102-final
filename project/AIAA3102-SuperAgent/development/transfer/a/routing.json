@@ -1,0 +1,10 @@
+{
+  "kind": "table",
+  "metric": "macro_f1",
+  "classes": 3,
+  "training_rows": 133,
+  "ranking_rows": 100,
+  "primary_score": 0.9703088051189317,
+  "prior_score": 0.19047619047619047,
+  "reason": "primary beat class prior"
+}

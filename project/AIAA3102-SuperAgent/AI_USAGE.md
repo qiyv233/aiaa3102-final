@@ -1,0 +1,10 @@
+# AI tool usage
+
+The team used Codex to implement and review the training workflow, run experiments, inspect errors, prepare the report and verify the archive. The source, trial logs and predictions are independently inspectable.
+
+The headline model uses the local Qwen3-Embedding-0.6B encoder during training and prediction. The complete cold run recorded 741,301 input tokens for training and 93,916 for public prediction. At the documented development estimate of RMB 5 per million input tokens, this is RMB 4.176085. The exact course-date standard price remains open. The coupon classifier uses local supervised estimators. The earlier cold runs used local planning. In the December 3 replay of both tasks, campus DeepSeek-V4.1-Flash proposed three candidates per task. All six received grouped training scores. The six settled receipts account for RMB 0.002046 (headline) and RMB 0.001878 (coupon) at the recorded peak rates. The replay reproduced all 2,970 public labels. Its receipts, scored actions and exported accounting rows are under ../运行记录/20261203-185802-750756/. Campus calls are separate from local encoder accounting. The formal designated tests remain sealed for this snapshot.
+
+In development the campus DeepSeek-V4.1-Flash planner proposed and reviewed 12 recipes per released task. The search recorded 18 calls for headlines and 14 for coupons, with peak-rate estimates of RMB 0.142000 and RMB 0.129968. A separate coupon routing study sent only the approved 14 fields for 96 pilot and 87 check rows. The 12 prediction batches plus two aggregate reviews used RMB 0.024564 at the project rate of RMB 2/8 per million input/output tokens. This adjudicator is archived as an experiment. The unseen-task reserve planner is available and receives aggregate training information.
+
+The four public substitute tasks and injected failures were development checks. They were run separately from released-task evaluation. Measured calls and technical provenance are recorded under logs/ and development/. Historical development costs, official evaluation usage and packaging replays must be accounted for separately.
+

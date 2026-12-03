@@ -1,0 +1,14 @@
+{
+  "reply": {
+    "eligible": [],
+    "best_net": 30,
+    "interpretation": "No stream passes both gates: the highest net is archive/R7 at 30, below the minimum_net of 31, and no stream has at least 3 positive folds while also meeting the net threshold. The methods references describe grouped validation, calibration, and text feature extraction as procedures, not empirical gains; the measured results are training-only and do not establish any new accuracy on public data.",
+    "source_id": "grouped"
+  },
+  "verified": true,
+  "source": {
+    "title": "Group-aware cross-validation",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+    "method": "Keep each group wholly in training or scoring for a fold."
+  }
+}

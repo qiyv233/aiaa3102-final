@@ -1,0 +1,47 @@
+{
+  "tasks": {
+    "headline": {
+      "model_sha256": "f23eb1baf727a3f7e04fa9f1c587ee8887887bac5f3032e1364bac1a8d49d6c1",
+      "base_sha256": "d659105231f90360d15dc4c4fcefbef5708f78b85fa8df869962838ea7f8eec3",
+      "source": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+      "slope": 1.3243431543728608,
+      "model": [
+        "pair_qwen_hidden"
+      ],
+      "train_rows": 8301,
+      "train_access": [
+        "final_project_tasks/headlines_ctr_clean/README.md",
+        "final_project_tasks/headlines_ctr_clean/train.csv"
+      ],
+      "ranking_rows": 6225,
+      "confirm_rows": 2076,
+      "ranking_folds": 4,
+      "confirm_correct": 1517
+    },
+    "coupon": {
+      "model_sha256": "5fd2900088c64f7bae6661865b1d6db972e7e50f0c6155f93354417b125659ce",
+      "base_sha256": "a136f841544cb22a96748a0f1b3b8e230e9a6e89e1967cc8a9285c36f86c5c05",
+      "source": "c74fc6028713eb16f3c25cd57bb3b0eec1192188de2f71595a68e7f311da0b34",
+      "slope": 0.8122954227881006,
+      "model": [
+        "profile_response_pool"
+      ],
+      "train_rows": 8117,
+      "train_access": [
+        "final_project_tasks/in_vehicle_coupon_recommendation/C_train.npy",
+        "final_project_tasks/in_vehicle_coupon_recommendation/Readme.md",
+        "final_project_tasks/in_vehicle_coupon_recommendation/y_train.npy"
+      ],
+      "ranking_rows": 6087,
+      "confirm_rows": 2030,
+      "ranking_folds": 4,
+      "confirm_correct": 1559
+    }
+  },
+  "training_usage": {
+    "batches": 4,
+    "tokens": 741301,
+    "rmb": "3.706505"
+  },
+  "source_manifest_sha256": "30cdef92496b01b70094d1de888e03381feffea0d291062c35bcd75a461423c4"
+}

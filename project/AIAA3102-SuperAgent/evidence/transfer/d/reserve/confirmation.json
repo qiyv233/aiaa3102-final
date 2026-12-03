@@ -1,0 +1,7 @@
+{
+  "action": "linear",
+  "rows": 107,
+  "score": 0.9970149253731343,
+  "reference_score": 0.5,
+  "reference": "class_prior"
+}

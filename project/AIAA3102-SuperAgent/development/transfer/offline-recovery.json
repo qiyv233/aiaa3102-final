@@ -1,0 +1,17 @@
+{
+  "injected": "primary process exit code 17",
+  "gateway": "offline",
+  "trained": [
+    "local",
+    "local"
+  ],
+  "cost_rmb": 0,
+  "heldout_rows": 45,
+  "macro_f1": 1.0,
+  "independent_encoders_verified": [
+    "table",
+    "text",
+    "image",
+    "pair_swap"
+  ]
+}
